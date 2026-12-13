@@ -133,7 +133,7 @@ function theme(){
  $('#theme').setAttribute('aria-pressed',String(dark))
 }
 $('#theme').onclick=()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;try{localStorage.setItem('df-theme',x)}catch{}theme()}
-function nav(){$('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'" '+(tab==k?'aria-current="page"':'')+'>'+v+(k==='compare'?'<span class="count">'+selected.size+'</span>':'')+'</a>').join('')}
+function nav(){$('#nav').innerHTML=Object.entries(tabs).filter(([key])=>key!=='pairs').map(([k,v])=>'<a href="#'+k+'" '+(tab==k?'aria-current="page"':'')+'>'+v+(k==='compare'?'<span class="count">'+selected.size+'</span>':'')+'</a>').join('')}
 function btn(id){
  const on=selected.has(id);return '<button class="compare" data-add="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из сравнения':'Сравнить')+' · '+esc(get(id).u)+'">'+ico(on?'M3 10l5 5L17 5':'M10 3v14M3 10h14',16)+'<span>'+(on?'Добавлено':'Сравнить')+'</span></button>'
 }
