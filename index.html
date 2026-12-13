@@ -104,6 +104,14 @@ input::placeholder{color:var(--muted);opacity:1}.info.period{min-width:170px;wid
 #dialog .content .links button{white-space:normal;text-align:left}
 @media(max-width:1050px){.filters.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:730px){.rulegrid,.filters.testpair,.filters.pairs{grid-template-columns:minmax(0,1fr)}.chooser+.chooser{padding-top:12px;border-top:1px solid var(--line)}.compat{padding:14px}.compat h3{font-size:16px}.compat p{font-size:14px}.filters.vos label:has(#phase){grid-column:1/-1}.filters.vos label:has(#kind){grid-column:auto}.subnav button{white-space:normal}.low button.plain{white-space:normal}}
+
+.sourceSearch{max-width:560px}
+.payActions{display:flex;align-items:center;gap:8px 14px;flex:1 0 auto;flex-wrap:wrap;max-width:100%}
+.payActions .check{min-height:36px;line-height:1.35}
+.payActions .check input{flex-shrink:0;margin:0}
+.payActions .check:has(:checked){color:var(--teal);font-weight:600}
+@media(max-width:1350px){.payActions{flex-basis:100%}}
+@media(max-width:510px){.payActions{gap:4px}.payActions .check{font-size:13px;min-height:40px}}
 </style></head>
 <body>
 <header><div class="wrap brand"><a class="logo" href="#total"><svg width="42" height="38" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 23 3 44 12 23 21Z"/><path d="M10 17v11q13 10 26 0V17M43 13v13"/><path d="M17 25q6 4 12 0"/></svg>Деньги на учёбу</a><div class="flex"><button id="theme"></button><a class="btn" href="olympiads.xlsx" download><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Скачать Excel</a></div></div></header>
@@ -121,7 +129,7 @@ const links=(urls,lead='Источник')=>'<div class="links">'+urls.map((u,i)
 const tabs={total:'Денежные выплаты',vos:'Выплаты за ВсОШ',catalog:'Все программы',calc:'Скидки и гранты на обучение',pairs:'Совмещение',compare:'Сравнение',sources:'Источники'}
 const cs=['Россиянам и иностранцам','Только для иностранных граждан','Только граждане РФ','Не уточнено'],modes=['По минимуму','По середине','По максимуму']
 const fields=['Класс и сроки','Условие поступления','ЕГЭ и подтверждение','Бюджет или договор','Программы и факультеты','Как получить','Условия сохранения','Можно ли совмещать','Финансирование']
-const rr=d.rows,all=rr.concat(d.packs),get=id=>id&&all.find(r=>r.id===id||r.alias===id),cash=rr.filter(x=>x.bucket=='Деньги')
+const rr=d.rows,all=rr.concat(d.packs),get=id=>id&&all.find(r=>r.id===id||r.alias===id),cash=rr.filter(x=>x.bucket=='Деньги'),vosCodes=new Set(d.vos.map(v=>v.code).filter(Boolean)),cashOutsideVos=cash.filter(r=>!vosCodes.has(r.id))
 const missingCore=new Set(Object.keys(d.areas).map(Number).filter(n=>!d.vos.some(v=>v.n===n&&v.level==='Регион'&&v.rate!=null&&v.ix<5)))
 
 function read(k,v){try{return JSON.parse(localStorage.getItem('df-'+k))??v}catch{return v}}
@@ -187,7 +195,7 @@ function controls(){
  const citizenship=formselect('cit','Гражданство','Все программы',cs)
  if(tab==='vos'){
  const sample=d.vos.filter(v=>(!s.phase||s.phase===v.phase)&&(!s.area||s.area===v.area))
- before=areaSummary()+'<div class="subnav">'+[['','Все этапы'],['Муниципальный','Муниципальный'],['Региональный','Региональный'],['Заключительный','Финал ВсОШ'],['Международная олимпиада','Международные олимпиады']].map(([k,t])=>'<button data-quick="'+k+'" class="'+((s.phase||'')===k?'on':'')+'" aria-pressed="'+((s.phase||'')===k)+'">'+t+'</button>').join('')+'</div>'
+ before=areaSummary()+'<div class="subnav">'+[['','Все этапы'],['Муниципальный','Муниципальный'],['Региональный','Региональный'],['Заключительный','Заключительный'],['Международная олимпиада','Международные олимпиады']].map(([k,t])=>'<button data-quick="'+k+'" class="'+((s.phase||'')===k?'on':'')+'" aria-pressed="'+((s.phase||'')===k)+'">'+t+'</button>').join('')+'</div>'
  const aid=Object.keys(d.areas).find(k=>d.areas[k]===s.area)
  if(aid)before+='<details class="sbox"><summary>Проверка по региону</summary><p class="localnote">'+esc(d.research[aid])+(d.researchLinks[aid]?' '+link(d.researchLinks[aid],'Документ'):'')+'</p></details>'
 
@@ -200,7 +208,7 @@ function controls(){
  bottom=formselect('term','Срок льготы','Все сроки',['1 семестр','1 курс','4 курса'])+check('priceOnly','Только с расчётом')
  }else if(tab==='sources'){
  before='<div class="subnav">'+[['checks','Другие проверки'],['monitor','Реестр вузов'],['pdfs','Документы']].map(([k,v])=>'<button data-ds="'+k+'" class="'+(k===s.ds?'on':'')+'">'+v+' · '+d[k].length+'</button>').join('')+'</div>'
- top=search('Вуз, название или код')
+ $('#tools').innerHTML=before+'<div class="sourceSearch">'+search('Вуз, название или код')+'</div>';return
  }else if(tab==='pairs'){$('#tools').innerHTML=pairControls();return}
  else if(tab!=='compare'){
  const base=tab==='total'?cash:rr
@@ -208,7 +216,7 @@ function controls(){
  bottom=(tab==='catalog'?formselect('bucket','Раздел','Все разделы',['Деньги','Обучение','Другие льготы']):'')+formselect('origin','Основание','Любое',uniq(base.flatMap(r=>r.origins)))+formselect('stage','Когда','В любое время',uniq(base.map(r=>r.stage)))
  if(tab==='total')bottom+=formselect('mode','Считать неточные выплаты','',modes.map((v,i)=>[i,v]))
  }
- $('#tools').innerHTML=top?before+'<div class="box"><div class="filters '+tab+'">'+top+'</div><div class="low">'+bottom+clear+'</div></div>':''
+ $('#tools').innerHTML=top?before+'<div class="box"><div class="filters '+tab+'">'+top+'</div><div class="low">'+bottom+(tab==='total'?'<div class="payActions">'+check('excludeVos','Исключить выплаты из раздела ВсОШ')+clear+'</div>':clear)+'</div></div>':''
 }
 const has=(x,q)=>q.every(w=>x.includes(w))
 const match=(r,keys)=>keys.every(k=>!s[k]||r[k]===s[k])
@@ -222,7 +230,7 @@ function data(){
  const q=norm(s.q).split(' ')
  if(tab==='sources')return d[s.ds].filter(r=>has(norm(r.join(' ')),q))
  if(tab==='vos')return d.vos.filter(v=>match(v,['area','town','phase','result','level'])&&(!s.kind||s.kind===v.payGroup)&&(!s.status||(s.status==='yes'?v.rate!=null:s.status==='absent'?!!v.n&&missingCore.has(v.n):s.status==='direct'?v.rate!=null&&!['Финансирование','Конкурс'].includes(v.level)&&!['Конкурс','Форма приза не уточнена'].includes(v.status):s.status==='competition'?v.status==='Конкурс':s.status==='gap'?v.status==='Не найдено подтверждение':!['Подтверждено','Не найдено подтверждение'].includes(v.status)))&&has(norm([v.area,v.town,v.level,v.phase,v.result,v.payGroup,v.kind,v.basis,v.note,v.code,v.status,v.period,v.rate].join(' ')),q))
- let raw=tab==='total'?cash:tab==='pairs'?d.packs.filter(x=>(s.pane==='repeat')===(x.group==='Несколько результатов')):tab==='calc'?rr.filter(x=>x.bucket==='Обучение'):rr
+ let raw=tab==='total'?(s.excludeVos?cashOutsideVos:cash):tab==='pairs'?d.packs.filter(x=>(s.pane==='repeat')===(x.group==='Несколько результатов')):tab==='calc'?rr.filter(x=>x.bucket==='Обучение'):rr
  if(tab==='calc')raw=raw.flatMap(r=>{let opts=d.savings.filter(a=>a.id===r.id);return opts.length?opts.map(a=>({...r,...a})):s.priceOnly?[]:[{...r,pct:null,term:null}]})
  return raw.filter(r=>(!s.org||r.u===s.org)&&match(r,['group','cat','bucket','stage','u','term'])&&admit(r)&&(!s.origin||r.origins.includes(s.origin))&&(!s.scope||(s.scope==='Вне вузов'?r.scope!=='Вуз':s.scope===r.scope))&&has(norm([r.id,r.parts?.join(" "),r.subtype,r.alias,r.u,r.city,r.title,r.award,r.amount,r.plan,r.scope,r.stage,r.origins.join(' '),r.term,r.year,r.cat,...r.details].join(' ')),q)).map(adjust)
 }
@@ -297,7 +305,7 @@ function render(){
  let part=list.slice((s.pg-1)*limit,s.pg*limit)
  let count='<div><strong>Найдено · '+list.length+'</strong>'+(list.length>limit?' <span class="muted"> / '+((s.pg-1)*limit+1)+'–'+Math.min(s.pg*limit,list.length)+'</span>':'')+'</div>'
 
- out.innerHTML='<div class="bar">'+count+sort+'</div>'+(!list.length?'<div class="box empty"><h2>Совпадений нет</h2>'+clear+'</div>':(src?sourceTable(part):'<div class="sheet"><table class="'+(tab==='calc'?'savings':tab==='vos'?'main vosrows':'main')+'"><thead><tr>'+tableHeader()+'</tr></thead><tbody>'+part.map(row).join('')+'</tbody></table></div>')+pagebar(list.length))
+ out.innerHTML='<div class="bar">'+count+sort+'</div>'+(!list.length?'<div class="box empty"><h2>Совпадений нет</h2></div>':(src?sourceTable(part):'<div class="sheet"><table class="'+(tab==='calc'?'savings':tab==='vos'?'main vosrows':'main')+'"><thead><tr>'+tableHeader()+'</tr></thead><tbody>'+part.map(row).join('')+'</tbody></table></div>')+pagebar(list.length))
 }
 function card(id){
  let r=adjust(get(id)),el=$('#dialog')
@@ -362,7 +370,7 @@ function pairControls(){
  const chooser=(k,name)=>'<div class="chooser"><label>'+name+'<input autocomplete="off" type="search" data-find="'+k+'" placeholder="Найти по названию или коду" aria-label="Поиск · '+name+'"></label>'+formselect(k,'Выбор программы','Выберите из списка',pairOpts)+'</div>'
  const top=isTest?chooser('left','Первая программа')+chooser('right','Вторая программа'):search('Вуз, регион, название, код')+formselect('scope','Охват','Все уровни',uniq(items.map(x=>x.scope)))+(isRules?formselect('verdict','Совместимость','Все правила',uniq(d.compat.map(x=>x.status))):s.pane==='repeat'?formselect('origin','Основание','Все основания',uniq(items.flatMap(x=>x.origins))):formselect('group','Пример','Все сочетания',uniq(items.map(x=>x.group))))+formselect('org','Организатор','Все организаторы',uniq(items.map(x=>x.u)))
  const selectedRows=rr.filter(x=>selected.has(x.id))
- return nav+'<div class="box"><div class="filters '+(isTest?'testpair':'pairs')+'">'+top+'</div><div class="low">'+(isTest?(selectedRows.length===2?'<button data-pick="'+selectedRows.map(x=>x.id).join('/')+'">Взять из сравнения</button>':'')+'<button data-pick="F01/F02">Президентская и правительственная</button><button data-pick="C25/U12">Две стипендии МАИ</button>':'')+clear+'</div></div>'
+ return nav+'<div class="box"><div class="filters '+(isTest?'testpair':'pairs')+'">'+top+'</div><div class="low">'+(isTest?(selectedRows.length===2?'<button data-pick="'+selectedRows.map(x=>x.id).join('/')+'">Взять из сравнения</button>':'')+'<button data-pick="F01/F02">Президентская и правительственная</button><button data-pick="C25/U12">Две стипендии МАИ</button>':clear)+'</div></div>'
 }
 function checkPair(){
  const x=get(s.left),y=get(s.right)
