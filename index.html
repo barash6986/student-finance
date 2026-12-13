@@ -112,6 +112,226 @@ input::placeholder{color:var(--muted);opacity:1}.info.period{min-width:170px;wid
 .payActions .check:has(:checked){color:var(--teal);font-weight:600}
 @media(max-width:1350px){.payActions{flex-basis:100%}}
 @media(max-width:510px){.payActions{gap:4px}.payActions .check{font-size:13px;min-height:40px}}
+
+#nav .beta{font-size:11px;line-height:1.6;border-radius:6px;padding:1px 6px}
+.shareView{display:inline-flex;gap:6px;align-items:center;font-size:13px;flex-shrink:0;min-height:36px;padding:6px 11px}
+.bar>.shareView{margin-left:auto}
+.bar>.shareView+.flex{margin-left:10px}
+#results>.bar{position:relative}
+.sharedBanner{border:1px solid var(--line);border-radius:10px;background:var(--tag);padding:10px 14px}
+.shareNote{position:absolute;top:calc(100% + 4px);right:6px;border-radius:10px;color:var(--paper);background:var(--fg);padding:10px 13px;font-size:14px;box-shadow:0 6px 22px #0002;z-index:10;display:flex;gap:6px;align-items:center;max-width:95%}
+.shareNote input{width:min(380px,52vw);color:var(--fg);background:var(--paper)}
+.dhead{z-index:4;background:var(--paper);gap:10px}
+.dhead strong{margin-right:auto;overflow-wrap:anywhere;line-height:1.3}
+.dhead button{flex-shrink:0}
+.dhead [data-act=close]{width:38px;height:38px;padding:0;display:grid;place-items:center}
+dialog{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+.content h2{line-height:1.28;text-wrap:pretty;font-size:23px}
+.content h3{margin:21px 0 8px;line-height:1.36;font-size:17px}
+.content .tags{margin:9px 0 16px}
+.content .benefit{background:var(--tag);border-radius:13px;padding:14px 18px;font-size:15px;line-height:1.48}
+.content .benefit h3{color:var(--money);font-size:14px;margin:0 0 5px}
+.benefit strong{font-size:17px}
+.termLine{margin:5px 0 0}
+.grand{display:flex;gap:5px 15px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--money) 22%,transparent)}
+.grand b,.rateTable b{color:var(--money);white-space:nowrap}
+.content details.math{background:transparent;margin:3px 0 0;padding:0;border:none}
+.content details.math summary{font-size:14px;color:var(--money);font-weight:600;padding:6px 0 2px}
+.content details.math p{margin:6px 0}
+.points{margin:0;padding:0 0 0 19px}
+.points li{padding-left:2px;line-height:1.5;margin:6px 0}
+.points li::marker{color:var(--teal)}
+.points.choices{list-style:none;padding:0;counter-reset:option}
+.choices li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:9px;background:var(--light);border-radius:10px;padding:11px 13px}
+.choices li:before{counter-increment:option;content:counter(option);display:grid;place-items:center;border-radius:50%;font-weight:700;color:var(--money);background:var(--paper);width:25px;height:25px;font-size:14px}
+.plainHint{background:var(--soft);color:var(--warm);padding:10px 14px;border-radius:9px;margin:10px 0}
+.rateTable>div{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;margin:9px 0}
+.facts{margin-top:20px}
+.facts dl{margin:0 16px 10px}
+.facts dl>div{grid-template-columns:155px minmax(0,1fr)}
+.facts dl>div:last-child{border:0}
+@media(min-width:1051px){
+ .main th.num,.savings th.num{white-space:normal;vertical-align:middle}
+ .num .plain{white-space:normal;text-align:right}
+ .num small{white-space:normal;max-width:128px;margin-left:auto}
+ .main td.info{min-width:170px}
+ .low select#mode{max-width:210px}
+ .bar .flex{max-width:100%}
+}
+@media(max-width:800px){
+ .bar>.shareView+.flex{margin:0}
+ .bar .shareView{padding:7px;min-height:40px}
+ .dhead .shareView{width:38px;height:38px;justify-content:center;padding:0}
+ .dhead .shareView span{display:none}
+}
+@media(max-width:520px){
+ dialog{width:100%;max-width:100%;max-height:96dvh;margin:auto 0 0;border-radius:17px 17px 0 0}
+ .dhead{padding:10px 13px;gap:6px}
+ .dhead strong{font-size:14px}
+ .content{padding:15px 15px calc(22px + env(safe-area-inset-bottom))}
+ .content h2{font-size:20px}
+ .content .benefit{padding:12px 14px}
+ .content .benefit strong{font-size:16px}
+ .content .facts dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .choices li{padding:10px;gap:6px}
+ .bar .shareView span{display:none}
+ .bar .shareView{width:40px;justify-content:center}
+}
+
+td .plain.programTitle{display:block;width:100%;text-align:left;white-space:normal;color:var(--fg);font-size:inherit;line-height:1.45;font-weight:400;overflow-wrap:anywhere;min-height:0}
+.programTitle .name{display:block;color:var(--teal);margin-bottom:5px}
+.programTitle .name::after{content:' ›';font-weight:500}
+.programTitle:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1051px) and (max-width:1240px){
+  .sheet .main{min-width:0}
+  .sheet .savings .title,.sheet .main .title{min-width:162px}
+  .sheet .savings td,.sheet .savings th,.sheet .main td,.sheet .main th{padding-inline:7px}
+  .sheet .savings .num b{font-size:13px}
+  .sheet .main td.info{min-width:140px}
+  .sheet .main .num b{font-size:14px}
+  .sheet .savings .compare,.sheet .main .compare{font-size:12px;padding:7px}
+  .sheet .savings td:nth-child(2){min-width:112px}
+}
+@media(min-width:801px) and (max-width:1150px){.filters:not(.vos,.pairs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mpForm{padding:20px}
+.mpGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:14px}
+.mpGrid label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--muted)}
+.mpGrid :is(input,select){color:var(--fg);font-weight:400}
+.mpGrid :disabled{opacity:.6;cursor:default}
+.mpForm .mpMore{margin:16px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.mpForm .mpMore summary{padding:12px 0;color:var(--teal);font-weight:600;font-size:14px}
+.mpForm .mpMore[open]{margin-bottom:18px}
+.mpFooter,.mpCount,.mpHead,.mpActions,.mpNotes{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.mpFooter{margin-top:4px}
+.mpGo{background:var(--teal);color:var(--paper);border:1px solid var(--teal);min-height:44px;padding-inline:22px}
+.mpGo:hover{filter:brightness(.92)}
+.mpCount{margin:22px 0 14px;justify-content:space-between}
+.mpCount h2{font-size:20px}
+.mpCount span{color:var(--muted);font-size:14px}
+.mpNotice{margin:12px 0}
+.mpList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mpProgram{display:flex;flex-direction:column;gap:10px;font-size:14px;overflow-wrap:anywhere}
+.mpProgram h3{line-height:1.35}
+.mpProgram .mpHead{justify-content:space-between}
+.mpProgram .mpHead .name{text-align:left}
+.mpMoney{font-size:15px;font-weight:650;color:var(--money)}
+.mpReason{background:var(--tag);color:var(--teal);font-size:14px;font-weight:600;border-radius:8px;padding:8px 10px}
+.mpNotes{gap:6px}
+.mpActions{margin-top:auto;border-top:1px solid var(--line);justify-content:space-between;padding-top:10px}
+#mp-show{display:flex;margin:18px auto}
+@media(max-width:1090px){.mpList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.mpGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .mpList{grid-template-columns:minmax(0,1fr)}
+ .mpForm,.mpProgram{padding:14px}
+ .mpGrid{gap:10px}
+ .mpGrid :is(input,select){font-size:16px;min-height:44px;padding-inline:7px}
+ .mpGrid label:has(#mp-u),.mpGrid label:has(#mp-school),.mpGrid label:has(#mp-phase),.mpGrid label:has(#mp-medal),.mpMore label{grid-column:1/-1}
+ .mpForm .mpMore summary{font-size:13px}
+ .mpFooter{justify-content:space-between}
+ .mpGo{padding-inline:10px}
+ .mpActions button{min-height:41px}
+}
+@media(max-width:380px){.mpGrid{grid-template-columns:minmax(0,1fr)}.mpFooter button{width:100%;min-height:40px}}
+
+#mobileTop,#mobileSections,#mobileFilters,#mobileApply,#mobileActive{display:none}
+#mobileFields{display:contents}
+@media(max-width:800px){
+ html{scroll-padding-top:10px}
+ main.wrap{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
+ .brand{gap:4px;padding-block:8px;flex-wrap:nowrap}
+ .brand .logo{font-size:clamp(16px,4.7vw,20px);gap:7px;line-height:1.2}
+ .brand .logo svg{width:clamp(26px,8vw,33px);height:auto}
+ .brand .flex{width:auto;gap:7px;flex-wrap:nowrap}
+ .brand #theme,.brand a.btn{flex:none;padding:0;gap:0;min-height:42px;width:42px;font-size:0}
+ .brand .flex svg{height:20px;width:20px}
+ .brand a.btn{width:auto;padding-inline:9px}
+ .brand a.btn:after{content:'Excel';font-size:13px;margin-left:5px}
+ .brand a.btn svg{width:17px}
+ nav[aria-label]{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;padding:0 10px 0 14px}
+ #nav{margin:0;gap:18px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;scroll-padding-inline:6px}
+ #nav::-webkit-scrollbar,.subnav:has([data-quick])::-webkit-scrollbar{display:none}
+ #nav a{font-size:14px;min-height:48px;line-height:1.2;flex-shrink:0;gap:5px}
+ #nav a:focus-visible{outline-offset:-3px}
+ #mobileSections{display:flex;min-width:42px;min-height:42px;margin:3px 0;padding:0;color:var(--teal);background:var(--light);border-color:transparent}
+ nav.allSections #nav{display:grid;grid-template-columns:1fr;gap:1px;padding:4px 0 8px;overflow:visible}
+ nav.allSections #nav a{padding:10px;white-space:normal;min-height:44px;border:0;border-radius:8px}
+ nav.allSections #nav a[aria-current]{background:var(--tag)}
+ #mobileTop:not([hidden]){display:inline-flex;position:fixed;z-index:5;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;color:var(--teal);background:var(--paper);border-color:var(--line);box-shadow:0 2px 12px #102e3d25}
+ #intro{padding:16px 0 12px}
+ #intro h1{font-size:clamp(20px,5.4vw,25px);line-height:1.2}
+ #mobileFilterBox{scroll-margin-top:6px}
+ #mobileFilterBox:not(.phoneExpanded){background:none;border:0;box-shadow:none;padding:0}
+ #mobileFilterBox:not(.phoneExpanded) #mobileFields,#mobileFilterBox:not(.phoneExpanded) #mobileMore{display:none}
+ #mobileFilterBox .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+ #mobileFilterBox .phoneSearch{grid-column:1;font-size:0;gap:0}
+ #mobileFilterBox .search input,.sourceSearch .search input{padding:8px 7px 8px 32px;min-height:44px;font-size:16px;text-overflow:ellipsis}
+ #mobileFilterBox .search svg,.sourceSearch .search svg{left:10px}
+ #mobileFilters{display:inline-flex;font-size:14px;gap:6px;height:44px;padding:8px 12px;color:var(--teal)}
+ #mobileFilters[aria-expanded=true],#mobileFilters:has(.count:not([hidden])){background:var(--tag);border-color:var(--teal)}
+ #mobileFilters .count{background:var(--teal);color:var(--paper);border-radius:11px}
+ #mobileFilters .count[hidden]{display:none}
+ #mobileFields{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mobileFields label,#mobileFilterBox .filters #mobileFields label:last-child:nth-child(even){grid-column:auto}
+ #mobileFilterBox .filters #mobileFields label:last-child:nth-child(odd),#mobileFilterBox .filters.total #mobileFields label:has(#cit),#mobileFilterBox .filters.calc #mobileFields label:has(#cit),#mobileFilterBox .filters.catalog #mobileFields label:has(#cit){grid-column:1/-1}
+ #mobileFilterBox .low label:not(.check){display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;width:100%;font-size:13px;font-weight:600;line-height:1.3}
+ #mobileFilterBox .low select,#mobileFilterBox select{font-size:14px;min-height:44px;width:100%;max-width:100%;padding-inline:7px}
+ #mobileMore{gap:7px}
+ #mobileMore .payActions{display:contents}
+ #mobileMore label.check{width:100%;min-height:43px;line-height:1.35;font-size:14px}
+ #mobileMore input[type=checkbox]{flex-shrink:0;margin:0;width:19px;height:19px}
+ #mobileMore .plain{margin:0;min-height:44px;font-size:13px}
+ #mobileApply{display:flex;min-height:44px;background:var(--teal);color:var(--paper);border-color:var(--teal);flex:1 1 auto;padding-inline:8px}
+ #mobileActive:not([hidden]){display:flex;align-items:center;gap:10px;justify-content:space-between}
+ #mobileActive span{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #mobileReset{min-height:42px;font-size:13px}
+ #tools:has(#mobileActive:not([hidden]))+#results>.bar{margin-top:0}
+ #tools .subnav:has([data-quick]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+ #tools [data-quick]{flex:none;white-space:nowrap;min-height:42px}
+ #tools .sbox summary{padding:10px 12px}
+ #tools .sbox{margin-bottom:10px}
+ #results .bar{margin:12px 0 10px;gap:8px}
+ #results .bar strong{font-size:15px}
+ #results .bar.phoneOrder>.flex{order:3;flex:1 0 100%;width:100%;gap:8px}
+ #results .bar.phoneOrder label{font-size:0;flex:1;gap:0;min-width:0}
+ #results .bar.phoneOrder select{width:100%;font-size:14px;min-height:42px;max-width:100%}
+ #results #dir{min-height:42px;flex:none}
+ #results .bar.phoneOrder .shareView{flex-shrink:0}
+ #results .sheet tr{padding:14px;gap:10px;box-shadow:var(--shade)}
+ #results .sheet td.title .name{font-size:17px}
+ #results .sheet td.title{font-size:15px;line-height:1.38}
+ #results .sheet td.num.strong{background:var(--tag)}
+ #results .sheet td.num:before{font-size:13px;line-height:1.25}
+ #results .sheet td.num b{line-height:1.25;white-space:normal}
+ #results .sheet td.num small{line-height:1.25;max-width:100%}
+ #results .sheet td.info p{font-size:14px;line-height:1.42}
+ #results .sheet .compare{min-height:44px;width:100%;font-size:14px}
+ #results .sheet .vosrows td.num{grid-column:1/-1}
+ #results .sheet .vosrows td.num b{font-size:18px}
+ #results .pager{gap:6px}
+ #results .pager button{min-height:42px;min-width:38px;padding:7px}
+ #results .compareGrid .box{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:510px){
+ #mobileFilterBox .filters #mobileFields{grid-template-columns:minmax(0,1fr)}
+ #mobileFilterBox .filters #mobileFields label{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px;align-items:center;line-height:1.3}
+ #mobileFilterBox .filters #mobileFields label:has(#cit),#mobileFilterBox .filters #mobileFields label:has(#area),#mobileFilterBox .filters #mobileFields label:has(#u){grid-template-columns:minmax(0,1fr);gap:4px}
+ #mobileFilterBox .low{padding-top:0;margin-top:8px;border-top:0}
+}
+@media(max-width:370px){
+ #mobileFilters{font-size:13px;padding:7px;gap:4px}
+ #mobileFilters svg{display:none}
+ #results .sheet tr{padding:11px;gap:8px}
+ #results .sheet td.num{padding:8px}
+ #results .sheet td.num b{font-size:13px}
+ #results .sheet td.num:before{font-size:12px}
+ #mobileApply{font-size:13px}
+ #mobileMore .plain{font-size:12px}
+ #results .pager{gap:4px}
+ #results .pager button{min-width:34px}
+}
 </style></head>
 <body>
 <header><div class="wrap brand"><a class="logo" href="#total"><svg width="42" height="38" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 23 3 44 12 23 21Z"/><path d="M10 17v11q13 10 26 0V17M43 13v13"/><path d="M17 25q6 4 12 0"/></svg>Деньги на учёбу</a><div class="flex"><button id="theme"></button><a class="btn" href="olympiads.xlsx" download><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Скачать Excel</a></div></div></header>
@@ -126,29 +346,28 @@ const num=x=>x==null?'—':x.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+' �
 const ico=(path,size=17)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
 const link=(u,t='Источник')=>/^https?:\/\//i.test(u||'')?'<a rel="noopener noreferrer" target="_blank" href="'+esc(u)+'">'+esc(t)+' ↗</a>':''
 const links=(urls,lead='Источник')=>'<div class="links">'+urls.map((u,i)=>link(u,i?'Ещё '+(i+1):lead)).join('')+'</div>'
-const tabs={total:'Денежные выплаты',vos:'Выплаты за ВсОШ',catalog:'Все программы',calc:'Скидки и гранты на обучение',pairs:'Совмещение',compare:'Сравнение',sources:'Источники'}
-const cs=['Россиянам и иностранцам','Только для иностранных граждан','Только граждане РФ','Не уточнено'],modes=['По минимуму','По середине','По максимуму']
-const fields=['Класс и сроки','Условие поступления','ЕГЭ и подтверждение','Бюджет или договор','Программы и факультеты','Как получить','Условия сохранения','Можно ли совмещать','Финансирование']
+const tabs={total:'Денежные выплаты',match:'Подбор',vos:'Выплаты за ВсОШ',catalog:'Каталог программ',calc:'Скидки и гранты',pairs:'Совмещение',compare:'Сравнение',sources:'Источники'}
+const cs=['Россиянам и иностранцам','Только для иностранных граждан','Только граждане РФ','Не уточнено'],modes=['По минимуму','По середине диапазона','По максимуму']
 const rr=d.rows,all=rr.concat(d.packs),get=id=>id&&all.find(r=>r.id===id||r.alias===id),cash=rr.filter(x=>x.bucket=='Деньги'),vosCodes=new Set(d.vos.map(v=>v.code).filter(Boolean)),cashOutsideVos=cash.filter(r=>!vosCodes.has(r.id))
 const missingCore=new Set(Object.keys(d.areas).map(Number).filter(n=>!d.vos.some(v=>v.n===n&&v.level==='Регион'&&v.rate!=null&&v.ix<5)))
 
 function read(k,v){try{return JSON.parse(localStorage.getItem('df-'+k))??v}catch{return v}}
 function store(k,v){try{localStorage.setItem('df-'+k,JSON.stringify(v))}catch{}}
 let selected=new Set(read('sel',[]).map(id=>get(id)?.id).filter(Boolean)),mode=read('mode',1),tab='',s={},states={},limit=25
-const labels={total:'За весь срок',first:'За I курс',month:'За месяц',single:'Разово',area:'Регион',rate:'Сумма',u:'Организатор',title:'Программа',pct:'Процент',base:'Цена I курса',disc:'Экономия за I курс',bill:'К оплате за I курс',base4:'Цена 4 курсов',disc4:'Экономия за 4 курса',bill4:'К оплате за 4 курса',kind:'Вид выплаты',cat:'Вид помощи',scope:'Охват',cit:'Гражданство',result:'Результат',phase:'Этап'}
+const labels={total:'За весь срок',first:'За первый курс',month:'За месяц',single:'Разово',area:'Регион',rate:'Сумма',u:'Вуз или организация',title:'Программа',pct:'Процент',base:'Цена первого курса',disc:'Экономия за первый курс',bill:'К оплате за первый курс',base4:'Цена 4 курсов',disc4:'Экономия за 4 курса',bill4:'К оплате за 4 курса',kind:'Вид выплаты',cat:'Вид помощи',scope:'Кто выплачивает',cit:'Гражданство',result:'Результат',phase:'Этап'}
 function theme(){
  const dark=document.documentElement.dataset.theme==='dark'
  $('#theme').innerHTML=ico(dark?'M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1 1m10 10 1 1M4 16l1-1M15 5l1-1M14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0':'M17.5 12.5A8 8 0 0 1 7.5 2.4 8 8 0 1 0 17.5 12.5Z')+(dark?'Светлая тема':'Тёмная тема')
  $('#theme').setAttribute('aria-pressed',String(dark))
 }
 $('#theme').onclick=()=>{let x=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=x;try{localStorage.setItem('df-theme',x)}catch{}theme()}
-function nav(){$('#nav').innerHTML=Object.entries(tabs).filter(([key])=>key!=='pairs').map(([k,v])=>'<a href="#'+k+'" '+(tab==k?'aria-current="page"':'')+'>'+v+(k==='compare'?'<span class="count">'+selected.size+'</span>':'')+'</a>').join('')}
+function nav(){$('#nav').innerHTML=Object.entries(tabs).filter(([key])=>key!=='pairs').map(([k,v])=>'<a href="#'+k+'" '+(tab==k?'aria-current="page"':'')+'>'+v+ (k==='match'?'<span class="count beta">Бета</span>':'')+(k==='compare'?'<span class="count">'+selected.size+'</span>':'')+'</a>').join('')}
 function btn(id){
- const on=selected.has(id);return '<button class="compare" data-add="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из сравнения':'Сравнить')+' · '+esc(get(id).u)+'">'+ico(on?'M3 10l5 5L17 5':'M10 3v14M3 10h14',16)+'<span>'+(on?'Добавлено':'Сравнить')+'</span></button>'
+ const on=selected.has(id);return '<button class="compare" data-add="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из сравнения':'Сравнить')+' · '+esc(get(id).u)+'">'+ico(on?'M3 10l5 5L17 5':'M10 3v14M3 10h14',16)+'<span>'+(on?'В сравнении':'Сравнить')+'</span></button>'
 }
 function openbtn(id,title,css=''){return '<button class="plain '+css+'" data-open="'+id+'">'+esc(title)+'</button>'}
 function title(r,sub=true){
- return '<td class="title">'+openbtn(r.id,r.u,'name')+'<div>'+esc(r.title)+'</div><div class="tags">'+tag(r.scope,'good')+tag(r.cat)+(r.subtype==='Денежный грант'?tag(r.subtype):'')+'</div>'+(sub?sm(r.id+' · '+r.stage):'')+'</td>'
+ return '<td class="title"><button class="plain programTitle" data-open="'+esc(r.id)+'"><span class="name">'+esc(r.u)+'</span><span>'+esc(r.title)+'</span></button><div class="tags">'+tag(r.scope,'good')+tag(r.cat)+(r.subtype==='Денежный грант'?tag(r.subtype):'')+'</div>'+(sub?sm(r.stage):'')+'</td>'
 }
 function formselect(k,title,first,opts){
  return '<label>'+title+'<select id="'+k+'" data-field="'+k+'">'+(first?'<option value="">'+first+'</option>':'')+opts.map(o=>{let [a,b]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(a)+'"'+(String(s[k])==String(a)?' selected':'')+'>'+esc(b)+'</option>'}).join('')+'</select></label>'
@@ -158,8 +377,15 @@ const search=pl=>'<label>Поиск<div class="search">'+ico('M14 8a6 6 0 1 1-12
 const clear='<button data-act="clear" class="plain">Сбросить фильтры</button>'
 function defaults(){return {q:'',sort:({vos:'rate',calc:'disc4',catalog:'u'})[tab]||'total',asc:tab==='catalog',pg:1,mode,ds:'checks',pane:'packs'}}
 function init(){
- let h=location.hash.slice(1).split('/'),key=h[0]
- if(!tabs[key])key=key==='savings'?'calc':'total'
+ const [route,query]=location.hash.slice(1).split('?'),args=query?new URLSearchParams(query):null
+ let h=route.split('/'),key=h[0],linked=null
+ if(key==='program'){
+  try{linked=get(decodeURIComponent(h[1]||''))}catch{}
+  key=linked?.bucket==='Обучение'?'calc':linked?.bucket==='Другие льготы'?'catalog':'total'
+  if(args&&/^[012]$/.test(args.get('mode')))mode=Number(args.get('mode'))
+ }
+ if(key!=='compare'||!args)restoreMine()
+ if(!Object.hasOwn(tabs,key))key=key==='savings'?'calc':'total'
  tab=key;s=states[tab]||(states[tab]=defaults());s.mode=mode
  if(tab==='vos'&&d.areas[h[1]]){s=states[tab]=defaults();s.area=d.areas[h[1]];s.pg=1}
  if(tab==='vos'&&['intl','mun'].includes(h[1])){s=states.vos=defaults();s.phase=h[1]==='intl'?'Международная олимпиада':'Муниципальный'}
@@ -170,8 +396,9 @@ function init(){
  if(tab==='vos'&&h[1]==='gaps')s=states.vos={...defaults(),status:'absent'}
 
  if($('#dialog').open)$('#dialog').close()
+ if(!linked)restoreShare(args)
  nav();document.title=tabs[tab]+' · Деньги на учёбу'
- const heads={total:'Сколько можно получить',vos:'Выплаты за ВсОШ и международные олимпиады',pairs:'Какие выплаты можно совмещать',compare:'Сравнение программ',sources:'Источники и проверка вузов'}
+ const heads={match:'Персональный подбор выплат',total:'Сколько можно получить',vos:'Выплаты за ВсОШ и международные олимпиады',pairs:'Какие выплаты можно совмещать',compare:'Сравнение программ',sources:'Источники данных'}
  $('#intro').innerHTML='<h1>'+(heads[tab]||tabs[tab])+'</h1>'
 
 
@@ -182,6 +409,8 @@ function init(){
 
 
  controls();render();window.scrollTo(0,0)
+ if(linked)card(linked.id)
+ else if(h[0]==='program')$('#intro').insertAdjacentHTML('beforeend','<p role="status">Программа по этой ссылке не найдена. Попробуйте поиск по названию.</p>')
 }
 function areaSummary(){
  return '<details class="sbox"><summary>Обзор 89 регионов по числу найденных результатов</summary><div class="gaplink"><a href="#vos/gaps">Регионы без ставки за региональный этап и финал</a></div><div class="mapgrid">'+Object.entries(d.areas).sort((a,b)=>sortRu(a[1],b[1])).map(([k,a])=>{
@@ -191,6 +420,7 @@ function areaSummary(){
  }).join('')+'</div></details>'
 }
 function controls(){
+ if(tab==='match')return matchControls()
  let top='',bottom='',before=''
  const citizenship=formselect('cit','Гражданство','Все программы',cs)
  if(tab==='vos'){
@@ -202,19 +432,19 @@ function controls(){
  if(s.status==='absent'&&!s.area)before+='<details class="sbox" open><summary>Без подтверждённой региональной ставки · '+missingCore.size+'</summary><div class="mapgrid">'+[...missingCore].sort((a,b)=>sortRu(d.areas[a],d.areas[b])).map(n=>'<button data-area="'+n+'">'+esc(d.areas[n])+'</button>').join('')+'</div></details>'
 
  top=search('Регион, город, условие')+formselect('area','Регион','Все регионы',uniq(Object.values(d.areas)))+formselect('phase','Этап','Все этапы',['Муниципальный','Региональный','Заключительный','Международная олимпиада'])+formselect('result','Результат','Все результаты',uniq(d.vos.filter(v=>!s.phase||s.phase===v.phase).map(v=>v.result)))+formselect('kind','Вид выплаты','Все виды',d.vosKinds)
- bottom=formselect('level','Уровень','Все меры',uniq(d.vos.map(r=>r.level)))+formselect('status','Сведения','Все статусы',[['yes','С известной суммой'],['gap','Не найдено подтверждение'],['absent','Без ставки за регион и финал'],['direct','Тариф за результат'],['competition','Конкурсный отбор'],['check','Требует уточнения']])+formselect('town','Муниципалитет','Все территории',uniq(sample.map(v=>v.town)))
+ bottom=formselect('level','Уровень','Все меры',uniq(d.vos.map(r=>r.level)))+formselect('status','Статус подтверждения','Все статусы',[['yes','С известной суммой'],['gap','Не найдено подтверждение'],['absent','Без ставки за регион и финал'],['direct','Выплата за результат'],['competition','Конкурсный отбор'],['check','Требует уточнения']])+formselect('town','Муниципалитет','Все территории',uniq(sample.map(v=>v.town)))
  }else if(tab==='calc'){
  top=search('Вуз или программа')+formselect('u','Вуз','Все вузы',uniq(rr.filter(r=>r.bucket=='Обучение').map(r=>r.u)))+formselect('cat','Вид льготы','Все виды',uniq(rr.filter(r=>r.bucket=='Обучение').map(r=>r.cat)))+citizenship
  bottom=formselect('term','Срок льготы','Все сроки',['1 семестр','1 курс','4 курса'])+check('priceOnly','Только с расчётом')
  }else if(tab==='sources'){
- before='<div class="subnav">'+[['checks','Другие проверки'],['monitor','Реестр вузов'],['pdfs','Документы']].map(([k,v])=>'<button data-ds="'+k+'" class="'+(k===s.ds?'on':'')+'">'+v+' · '+d[k].length+'</button>').join('')+'</div>'
+ before='<div class="subnav">'+[['checks','Дополнительно проверенные вузы'],['monitor','Реестр вузов'],['pdfs','Документы']].map(([k,v])=>'<button data-ds="'+k+'" class="'+(k===s.ds?'on':'')+'">'+v+' · '+d[k].length+'</button>').join('')+'</div>'
  $('#tools').innerHTML=before+'<div class="sourceSearch">'+search('Вуз, название или код')+'</div>';return
  }else if(tab==='pairs'){$('#tools').innerHTML=pairControls();return}
  else if(tab!=='compare'){
  const base=tab==='total'?cash:rr
- top=search('Вуз, регион, ЕГЭ…')+formselect('scope','Охват','Все организаторы',['Вуз','Вне вузов','Россия','Регион','Муниципалитет','Фонд или компания'])+formselect('cat','Вид поддержки','Все виды',tab==='total'?['Стипендии','Премии']:uniq(base.map(r=>r.cat)))+citizenship
- bottom=(tab==='catalog'?formselect('bucket','Раздел','Все разделы',['Деньги','Обучение','Другие льготы']):'')+formselect('origin','Основание','Любое',uniq(base.flatMap(r=>r.origins)))+formselect('stage','Когда','В любое время',uniq(base.map(r=>r.stage)))
- if(tab==='total')bottom+=formselect('mode','Считать неточные выплаты','',modes.map((v,i)=>[i,v]))
+ top=search('Вуз, регион, ЕГЭ…')+formselect('scope','Кто выплачивает','Все организаторы',['Вуз','Вне вузов','Россия','Регион','Муниципалитет','Фонд или компания'])+formselect('cat','Вид поддержки','Все виды',tab==='total'?['Стипендии','Премии']:uniq(base.map(r=>r.cat)))+citizenship
+ bottom=(tab==='catalog'?formselect('bucket','Раздел','Все разделы',['Деньги','Обучение','Другие льготы']):'')+formselect('origin','За что дают','Любое',uniq(base.flatMap(r=>r.origins)))+formselect('stage','Когда можно получить','В любое время',uniq(base.map(r=>r.stage)))
+ if(tab==='total')bottom+=formselect('mode','Расчёт суммы из диапазона','',modes.map((v,i)=>[i,v]))
  }
  $('#tools').innerHTML=top?before+'<div class="box"><div class="filters '+tab+'">'+top+'</div><div class="low">'+bottom+(tab==='total'?'<div class="payActions">'+check('excludeVos','Исключить выплаты из раздела ВсОШ')+clear+'</div>':clear)+'</div></div>':''
 }
@@ -229,10 +459,10 @@ function adjust(r){
 function data(){
  const q=norm(s.q).split(' ')
  if(tab==='sources')return d[s.ds].filter(r=>has(norm(r.join(' ')),q))
- if(tab==='vos')return d.vos.filter(v=>match(v,['area','town','phase','result','level'])&&(!s.kind||s.kind===v.payGroup)&&(!s.status||(s.status==='yes'?v.rate!=null:s.status==='absent'?!!v.n&&missingCore.has(v.n):s.status==='direct'?v.rate!=null&&!['Финансирование','Конкурс'].includes(v.level)&&!['Конкурс','Форма приза не уточнена'].includes(v.status):s.status==='competition'?v.status==='Конкурс':s.status==='gap'?v.status==='Не найдено подтверждение':!['Подтверждено','Не найдено подтверждение'].includes(v.status)))&&has(norm([v.area,v.town,v.level,v.phase,v.result,v.payGroup,v.kind,v.basis,v.note,v.code,v.status,v.period,v.rate].join(' ')),q))
+ if(tab==='vos')return d.vos.filter(v=>match(v,['area','town','phase','result','level'])&&(!s.kind||s.kind===v.payGroup)&&(!s.status||(s.status==='yes'?v.rate!=null:s.status==='absent'?!!v.n&&missingCore.has(v.n):s.status==='direct'?v.rate!=null&&!['Финансирование','Конкурс'].includes(v.level)&&!['Конкурс','Форма приза не уточнена'].includes(v.status):s.status==='competition'?v.status==='Конкурс':s.status==='gap'?v.status==='Не найдено подтверждение':!['Подтверждено','Не найдено подтверждение'].includes(v.status)))&&has(norm([v.area,v.town,v.level,v.phase,v.result,v.payGroup,v.kind,v.basis,basisLabel(v.basis),v.note,publicTerms(v.note),v.code,v.status,v.period,v.rate].join(' ')),q))
  let raw=tab==='total'?(s.excludeVos?cashOutsideVos:cash):tab==='pairs'?d.packs.filter(x=>(s.pane==='repeat')===(x.group==='Несколько результатов')):tab==='calc'?rr.filter(x=>x.bucket==='Обучение'):rr
  if(tab==='calc')raw=raw.flatMap(r=>{let opts=d.savings.filter(a=>a.id===r.id);return opts.length?opts.map(a=>({...r,...a})):s.priceOnly?[]:[{...r,pct:null,term:null}]})
- return raw.filter(r=>(!s.org||r.u===s.org)&&match(r,['group','cat','bucket','stage','u','term'])&&admit(r)&&(!s.origin||r.origins.includes(s.origin))&&(!s.scope||(s.scope==='Вне вузов'?r.scope!=='Вуз':s.scope===r.scope))&&has(norm([r.id,r.parts?.join(" "),r.subtype,r.alias,r.u,r.city,r.title,r.award,r.amount,r.plan,r.scope,r.stage,r.origins.join(' '),r.term,r.year,r.cat,...r.details].join(' ')),q)).map(adjust)
+ return raw.filter(r=>(!s.org||r.u===s.org)&&match(r,['group','cat','bucket','stage','u','term'])&&admit(r)&&(!s.origin||r.origins.includes(s.origin))&&(!s.scope||(s.scope==='Вне вузов'?r.scope!=='Вуз':s.scope===r.scope))&&has(norm([r.id,r.parts?.join(" "),r.subtype,r.alias,r.u,r.city,r.title,r.award,r.amount,r.plan,r.scope,r.stage,r.origins.join(' '),requirementsText(r),r.term,r.year,r.cat,...r.details].join(' ')),q)).map(adjust)
 }
 function cmp(a,b){
  let x=a[s.sort],y=b[s.sort]
@@ -245,29 +475,29 @@ function cmp(a,b){
  return value*(s.asc?1:-1)||sortRu(a.u||a.area,b.u||b.area)||(a.ix-b.ix||0)||sortRu(a.id||a.code,b.id||b.code)
 }
 function head(k,title='',cl=''){
- return '<th class="'+cl+'" '+(k===s.sort?'aria-sort="'+(s.asc?'ascending':'descending')+'"':'')+'>'+(k?'<button class="plain" data-sort="'+k+'">'+(title||labels[k])+' '+(k===s.sort?(s.asc?'↑':'↓'):'↕')+'</button>':title)+'</th>'
+ return '<th class="'+cl+'" '+(k===s.sort?'aria-sort="'+(s.asc?'ascending':'descending')+'"':'')+'>'+(k?'<button class="plain" data-sort="'+k+'">'+(title||labels[k])+' '+(k===s.sort?(s.asc?'↑':'↓'):'↕')+'</button>':title)+'</th>'
 }
 function cell(k,content,cl=''){return '<td class="'+cl+'"'+(k?' data-label="'+esc(k)+'"':'')+'>'+content+'</td>'}
 function amt(r,k,cap){
- let value=r[k],isTotal=k==='total',note=isTotal?(r.partial?'Известная часть':r.approx?'Оценка':r.cond.startsWith('Сверить')?r.cond:''):k==='month'?(r.monthLabel|| (r.spread?modes[mode]:'')):''
+ let value=r[k],isTotal=k==='total',note=isTotal?(r.partial?'Сумма известна частично':r.approx?'Оценка':r.cond.startsWith('Сверить')?r.cond:''):k==='month'?(r.monthLabel|| (r.spread?modes[mode]:'')):''
  let aprox=value!=null&&(isTotal&&r.approx||k==='month'&&r.spread||k==='first'&&r.cond==='Оценка'||['base4','disc4','bill4'].includes(k))
  return cell(cap||labels[k],'<b>'+(aprox?'≈ ':'')+num(value)+'</b>'+(note?'<small class="'+(aprox||r.partial?'approx':'')+'">'+esc(note)+'</small>':''),'num '+(isTotal||k==='rate'||k==='bill4'?'strong':''))
 }
 function row(r){
  if(tab==='vos'){
  let gap=!r.code
- return '<tr data-rate="'+(r.rate??'')+'">'+cell('',(r.code?openbtn(r.code,r.area,'name'):'<b>'+esc(r.area)+'</b>')+(r.town?sm(r.town):'')+'<div class="tags">'+tag(r.level,['Конкурс','При поступлении','В вузе региона'].includes(r.level)?'caution':'good')+'</div>','title')+cell('Этап и результат','<b>'+esc(r.phase)+'</b><br>'+esc(r.result))+(r.level==='Финансирование'||r.kind==='Приз на сумму'?cell('Сумма','<b>'+num(r.rate)+'</b>'+sm('Не сумма на руки'),'num'):amt(r,'rate'))+cell('Вид выплаты',esc(r.payGroup)+(gap?'':sm(r.kind))+(r.status!=='Подтверждено'?'<div class="tags">'+tag(r.status,'caution')+'</div>':''))+cell('Условия',(gap?'':tag(r.basis==='Уточнить'?'Уточните связь с регионом':r.basis))+'<p>'+esc(r.note)+'</p>','info')+cell('Период и источники',esc(r.period)+links(r.urls,gap?'Публикация':'Источник'),'info period')+'</tr>'
+ return '<tr data-rate="'+(r.rate??'')+'">'+cell('',(r.code?openbtn(r.code,r.area,'name'):'<b>'+esc(r.area)+'</b>')+(r.town?sm(r.town):'')+'<div class="tags">'+tag(r.level,['Конкурс','При поступлении','В вузе региона'].includes(r.level)?'caution':'good')+'</div>','title')+cell('Этап и результат','<b>'+esc(r.phase)+'</b><br>'+esc(r.result))+(r.level==='Финансирование'||r.kind==='Приз на сумму'?cell('Сумма','<b>'+num(r.rate)+'</b>'+sm('Не сумма на руки'),'num'):amt(r,'rate'))+cell('Вид выплаты',esc(r.payGroup)+(gap?'':sm(r.kind))+(r.status!=='Подтверждено'?'<div class="tags">'+tag(r.status,'caution')+'</div>':''))+cell('Условия',(gap?'':tag(basisLabel(r.basis)))+'<p>'+esc(publicTerms(r.note))+'</p>','info')+cell('Период и источники',esc(r.period)+links(r.urls,gap?'Публикация':'Источник'),'info period')+'</tr>'
  }
  let html='<tr data-id="'+r.id+'">'+title(r,tab!=='calc')
- if(tab==='catalog')html+=cell('Ставка или льгота','<b>'+esc(r.amount)+'</b>'+sm(r.term),'info')+cell('Условия',esc(r.award),'info')+cell('Допуск',tag(r.bucket,'good')+'<p>'+esc(r.cit)+'</p>'+links(r.urls.slice(0,1)))
+ if(tab==='catalog')html+=cell('Ставка или льгота','<b>'+esc(summaryFor(r).benefit)+'</b>'+(norm(summaryFor(r).benefit).includes(norm(r.term))?'':sm(r.term)),'info')+cell('Условия',esc(requirementsText(r)),'info')+cell('Требования к гражданству',tag(r.bucket,'good')+'<p>'+esc(r.cit)+'</p>'+links(r.urls.slice(0,1)))
  else if(tab==='calc')html+=cell('Условия',(r.pct!=null?'<b>'+r.pct+'% · '+r.term+'</b><div>'+esc(r.plan)+'</div>'+sm(r.period+' · '+num(r.price))+links([r.url],'Тариф'):esc(r.amount)+sm('Не хватает тарифа или размера льготы. '+get(r.id).term)+links(r.urls.slice(0,1))))+['base','disc','bill','base4','disc4','bill4'].map(k=>amt(r,k)).join('')
- else html+=['total','first','month','single'].map(k=>amt(r,k)).join('')+cell('Как рассчитано','<p>'+esc(r.calc)+'</p>'+(r.amount!==r.calc&&r.amount.length>14?sm(r.amount):'')+(r.parts?'<div class="links">'+r.parts.map(id=>openbtn(id,id)).join('')+'</div>':''),'info')
+ else html+=['total','first','month','single'].map(k=>amt(r,k)).join('')+cell('Как рассчитано','<p>'+esc(publicTerms(r.calc))+'</p>'+(r.amount!==r.calc&&r.amount.length>14?sm(publicTerms(r.amount)):'')+(r.parts?'<div class="links">'+r.parts.map(id=>openbtn(id,id)).join('')+'</div>':''),'info')
  return html+cell('',btn(r.id),'tcenter')+'</tr>'
 }
 function tableHeader(){
  if(tab==='vos')return head('area')+head('phase','Этап и результат')+head('rate','','num')+head('kind')+head('','Условия')+head('','Период и источники')
  let start=head('u'),end=head('','Сравнение','tcenter')
- if(tab==='catalog')return start+head('','Ставка или льгота')+head('','Условия')+head('cit','Раздел и допуск')+end
+ if(tab==='catalog')return start+head('','Ставка или льгота')+head('','Условия')+head('cit','Раздел и гражданство')+end
  if(tab==='calc')return start+head('pct','Ставка и срок')+['base','disc','bill','base4','disc4','bill4'].map(k=>head(k,'','num')).join('')+end
  return start+['total','first','month','single'].map(k=>head(k,'','num')).join('')+head('','Условия расчёта')+end
 }
@@ -286,14 +516,15 @@ function pairs(a){return '<dl>'+a.filter(x=>x[1]).map(([k,v])=>'<div><dt>'+esc(k
 function examples(r){
  const options=d.savings.filter(a=>a.id===r.id)
  if(!options.length)return ''
- return '<details><summary>Стоимость по вариантам · '+options.length+'</summary><div style="padding:0 15px 10px">'+options.map(a=>'<h3>'+esc(a.plan)+' · '+a.pct+'%</h3>'+pairs([['Срок льготы',a.term],['К оплате за I курс',num(a.bill)],['За 4 курса','≈ '+num(a.bill4)+' при фиксированной цене'],['Экономия за 4 курса','≈ '+num(a.disc4)]])+link(a.url,'Тариф')).join('<hr>')+'</div></details>'
+ return '<details><summary>Стоимость по вариантам · '+options.length+'</summary><div style="padding:0 15px 10px">'+options.map(a=>'<h3>'+esc(a.plan)+' · '+a.pct+'%</h3>'+pairs([['Срок льготы',a.term],['К оплате за первый курс',num(a.bill)],['За 4 курса','≈ '+num(a.bill4)+' при фиксированной цене'],['Экономия за 4 курса','≈ '+num(a.disc4)]])+link(a.url,'Тариф')).join('<hr>')+'</div></details>'
 }
 function comparison(){
  let a=[...selected].map(get).filter(Boolean).map(adjust)
- if(!a.length)return '<div class="box empty"><h2>Пока ничего не выбрано</h2><a href="#total">Перейти к выплатам</a></div>'
- return '<div class="bar"><strong>Выбрано программ · '+a.length+'</strong>'+(a.length===2&&a.every(r=>!r.parts)?'<button data-pick="'+a.map(r=>r.id).join('/')+'">Проверить совместимость</button>':'')+'<button data-act="empty">Очистить сравнение</button></div><div class="compareGrid">'+a.map(r=>'<section class="box">'+tag(r.bucket,'good')+'<h2>'+openbtn(r.id,r.u,'name')+'</h2><h3>'+esc(r.title)+'</h3>'+pairs([...(r.bucket==='Деньги'?['total','first','month','single'].map(k=>[labels[k],(r[k]!=null&&(k==='total'&&r.approx||k==='month'&&r.spread||k==='first'&&r.cond==='Оценка')?'≈ ':'')+num(r[k])]):[]),['Ставки',r.amount],['Расчёт',r.calc],['Когда',r.term],['Допуск',r.cit],['Условия',r.award],['Совмещение',r.details[7]]])+examples(r)+links(r.urls)+btn(r.id)+'</section>').join('')+'</div>'
+ if(!a.length)return (ownSelection?'<button data-act="mine">Вернуться к моему сравнению</button>':'')+'<div class="box empty"><h2>Пока ничего не выбрано</h2><a href="#total">Перейти к выплатам</a></div>'
+ return (ownSelection?'<div class="bar sharedBanner">Сравнение по ссылке<button data-act="mine">Вернуться к моему сравнению</button></div>':'')+'<div class="bar"><strong>Выбрано программ · '+a.length+'</strong>'+shareBtn()+(a.length===2&&a.every(r=>!r.parts)?'<button data-pick="'+a.map(r=>r.id).join('/')+'">Проверить совместимость</button>':'')+'<button data-act="empty">Очистить сравнение</button></div><div class="compareGrid">'+a.map(r=>'<section class="box">'+tag(r.bucket,'good')+'<h2>'+openbtn(r.id,r.u,'name')+'</h2><h3>'+esc(r.title)+'</h3>'+pairs([...(r.bucket==='Деньги'?['total','first','month','single'].map(k=>[labels[k],(r[k]!=null&&(k==='total'&&r.approx||k==='month'&&r.spread||k==='first'&&r.cond==='Оценка')?'≈ ':'')+num(r[k])]):[]),['Ставки',summaryFor(r).benefit],['Расчёт',publicTerms(r.calc)],['Когда можно получить',r.term],['Требования к гражданству',r.cit],['Условия',requirementsText(r)],['Совмещение',publicTerms(r.details[7])]])+examples(r)+links(r.urls)+btn(r.id)+'</section>').join('')+'</div>'
 }
 function render(){
+ if(tab==='match')return matchRender()
  let out=$('#results')
  if(tab==='compare'){out.innerHTML=comparison();return}
  if(tab==='pairs'&&s.pane==='test'){out.innerHTML=checkPair();return}
@@ -305,16 +536,372 @@ function render(){
  let part=list.slice((s.pg-1)*limit,s.pg*limit)
  let count='<div><strong>Найдено · '+list.length+'</strong>'+(list.length>limit?' <span class="muted"> / '+((s.pg-1)*limit+1)+'–'+Math.min(s.pg*limit,list.length)+'</span>':'')+'</div>'
 
- out.innerHTML='<div class="bar">'+count+sort+'</div>'+(!list.length?'<div class="box empty"><h2>Совпадений нет</h2></div>':(src?sourceTable(part):'<div class="sheet"><table class="'+(tab==='calc'?'savings':tab==='vos'?'main vosrows':'main')+'"><thead><tr>'+tableHeader()+'</tr></thead><tbody>'+part.map(row).join('')+'</tbody></table></div>')+pagebar(list.length))
+ out.innerHTML='<div class="bar">'+count+(tab==='pairs'?'':shareBtn())+sort+'</div>'+(!list.length?'<div class="box empty"><h2>Совпадений нет</h2></div>':(src?sourceTable(part):'<div class="sheet"><table class="'+(tab==='calc'?'savings':tab==='vos'?'main vosrows':'main')+'"><thead><tr>'+tableHeader()+'</tr></thead><tbody>'+part.map(row).join('')+'</tbody></table></div>')+pagebar(list.length))
+}
+const publicTerms=x=>String(x||'').replace('O11 и O12 назначают вместе, ставка O13 альтернативная.', 'Разовую выплату и стипендию сетевой программы назначают вместе. Стипендия на общих основаниях — отдельный вариант на выбор.').replace('См. также разовую часть O12.', 'Предусмотрена также разовая выплата.').replace('Совместима с O11.', 'Можно совместить с ежемесячной стипендией сетевой программы.').replace(/Смежные условия · [A-Z0-9 /]+\. ?/g,'').replace(/\b([A-Z]\d{2,3}[A-Z]?)\b/g,(m,k)=>get(k)?.title||m).replace(/(?<!I)I курс(?![а-я])/gu,'первый курс')
+const guides={"E15":{"need":["Учитесь очно на бакалавриате или специалитете в Дальневосточном федеральном округе. Программа должна иметь государственную аккредитацию.","Год поступления — 2024/25 или позже. Важен вуз, место жительства значения не имеет."],"ways":["ЕГЭ. Наберите 100 баллов по одному из предметов, которые учитывались при поступлении на вашу программу.","ВсОШ или международная олимпиада. Диплом победителя или призёра заключительного этапа ВсОШ либо участие в официальной сборной России давали вам право поступить на эту программу без экзаменов.","Олимпиада из перечня. У вас было особое право при поступлении именно на эту программу. Проверьте профиль и условия подтверждения диплома в вузе.","Чемпионат. В течение четырёх лет перед поступлением вы победили или стали призёром финала «Профессионалов» или чемпионата высоких технологий. Соответствие специальности проверяет комиссия."],"benefit":"30 000 ₽ в месяц на один учебный год. В ДВФУ указана местная ставка 36 000 ₽ в месяц.","apply":"Обратитесь в вуз за выдвижением. Кандидатов предлагает учёный совет. После проверки документов стипендию назначает Минобрнауки. Отбор проходит каждый год.","intro":"На первом курсе достаточно одного достижения","extra":"Для двух олимпиадных вариантов достаточно иметь право на льготу. Пользоваться им при поступлении необязательно.","later":"При поступлении нужно было соответствовать одному из вариантов выше. За прошлый учебный год нужны только четвёрки и пятёрки и хотя бы один профильный научный результат (публикация, грант на исследование или победа в конкурсе). За всё время учёбы не должно быть академической задолженности.","short":"Очное обучение в вузе ДФО. На первом курсе достаточно одного из четырёх вариантов, включая 100 баллов по одному учитываемому ЕГЭ."},"O46":{"need":["Вы гражданин России и в этом году поступили на бакалавриат или специалитет по профилю достижения. Подходит бюджетное и платное обучение.","Вы победили или стали призёром финала мероприятия из перечня Минпросвещения не ранее чем за два учебных года до года поступления.","Результат есть в государственном ресурсе талантов. Проверьте запись и соответствие профиля."],"ways":[],"benefit":"20 000 ₽ в месяц. С третьего курса по отдельному отбору 40 000 ₽ вместо 20 000 ₽","apply":"После отбора по рейтингу зарегистрируйтесь в течение 15 дней с уведомления и заключите договор. Сверьте исключения в п. 6 правил.","later":"Нужно ежегодное подтверждение. При получении гранта дольше года после выпуска обычно требуется отработать не менее трёх лет. Проверьте отсрочки, исключения и условия возврата по договору."},"W12":{"need":["Окончите школу и поступите на первый курс вуза или колледжа Волгоградской области."],"ways":["Победа на региональном этапе ВсОШ по приказу Волгоградской области. Призовое место не подходит.","100 баллов на ЕГЭ по результатам экзамена."],"benefit":"10 000 ₽ в месяц на первом курсе с сентября 2026 года.","apply":"Подтверждения зачисления, результатов ЕГЭ и выписка из областного приказа о результатах регионального этапа"},"W04":{"need":["В кампании 2026 года учитывали достижения за 2024–2026 годы.","Подайте заявление на очную аккредитованную программу бакалавриата или специалитета в Петербурге по физике, математике, химии, русскому языку или ИТ."],"ways":["Победа или призовое место на олимпиаде из списка конкурса, в том числе ВсОШ или олимпиаде РСОШ.","Выступление за сборную России, Беларуси или Украины на международной олимпиаде школьников.","Победа в конкурсе «Поддержка научного и инженерного творчества школьников старших классов»."],"benefit":"6 000 ₽ в месяц, за 12 месяцев 72 000 ₽","apply":"Заявки на конкурс в 2026 году принимали с 15 июля по 17 августа. Для следующего отбора проверьте новые даты."},"O13":{"need":["Поступите очно на направление из ежегодного перечня Нижегородской области. Совместная программа с НЕЙМАРК необязательна.","Нужен диплом за 9–11-й класс по математике, информатике или физике."],"ways":["Победитель или призёр заключительного этапа ВсОШ — 30 000 ₽ в месяц.","Победитель или призёр регионального этапа ВсОШ — 15 000 ₽ в месяц."],"benefit":"15 000 или 30 000 ₽ в месяц на первом курсе. Для выплат с февраля сдайте первую сессию на 4 и 5.","apply":"Список вуза до 30 сентября, приказ министерства","extra":"За 100 баллов ЕГЭ есть отдельный вариант стипендии.","related":["X09"]},"X09":{"need":["Получите 100 баллов на профильном ЕГЭ в год поступления.","Поступите на первый курс очно по направлению из перечня Нижегородской области. Обучение на совместной программе с НЕЙМАРК необязательно."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Список вуза до 30 сентября, приказ министерства","related":["O13"]},"E37":{"need":["Вы гражданин РФ и учитесь очно на аккредитованной программе бакалавриата или специалитета в государственном вузе Иркутской области.","Для диплома ВсОШ предмет должен входить во вступительные испытания вашей программы."],"ways":["Победа или призовое место в заключительном этапе ВсОШ.","Победа на региональном этапе ВсОШ.","Победа на региональном этапе чемпионата «Профессионалы»."],"benefit":"5 000 ₽ в месяц","apply":"В 2026 году до 25 сентября нужно было передать в министерство заявление, паспорт, справку из вуза со списком испытаний, подтверждение достижения и реквизиты.","later":"Для II и III курса ежегодно до 20 августа подтвердить научную деятельность, оценки 4 и 5 без долгов"},"E38":{"need":["Получаете первое высшее образование очно в государственном вузе Красноярского края или его филиале в крае. Проверьте аккредитацию и направление в ежегодном перечне.","За три испытания в 2026/27 году нужно суммарно не менее 230, 245 или 265 баллов в зависимости от группы направлений.","Если вуз приравнял ваш диплом к 100 баллам по предмету, это учитывается в сумме. Один диплом не заменяет все три результата."],"ways":[],"benefit":"Базовые 5 000 ₽ плюс районный коэффициент и ежегодная индексация. Итоговый размер 2026 не установлен в изученных материалах","apply":"Сведения передаёт вуз до 15 октября. СФУ в 2026 году просил предоставить данные в деканат уже в сентябре."},"G01":{"need":["Поступите в вуз Рязанской области."],"ways":["Победа или призовое место на заключительном этапе ВсОШ. Подходит школа любого региона России.","Победа на региональном этапе ВсОШ и выпуск из школы Рязанской области.","100 баллов по ЕГЭ и выпуск из школы Рязанской области."],"benefit":"150 000 ₽","apply":"В 2026 премия присуждена 19 выпускникам. Порядок подачи в сообщении не приведён"},"G18":{"need":["Впервые поступите очно в вуз или колледж Волгоградской области."],"ways":["Победа на региональном этапе ВсОШ.","100 баллов по ЕГЭ."],"benefit":"100 000 ₽ один раз за поступление, даже если подходят оба варианта. Можно совместить с областной премией за сам результат.","apply":""},"G14":{"need":["Победите или станьте призёром заключительного этапа ВсОШ.","Поступите в вуз Башкортостана. Уточните, есть ли требования к региону школы."],"ways":[],"benefit":"150 000 ₽ при поступлении","apply":"В 2026 году документы принимали 16–30 сентября. При следующем отборе проверьте новое объявление Минпросвещения республики."},"D73B":{"need":["Впервые учитесь очно на аккредитованной программе бакалавриата или специалитета в Ульяновской области.","Сдайте предыдущую сессию на 4 и 5. Не менее половины оценок — пятёрки."],"ways":["Диплом заключительного этапа ВсОШ.","Участие в международной предметной олимпиаде за сборную России."],"benefit":"Финал · победитель — 4 000 ₽. Финал · призёр — 4 000 ₽. Международная · участник сборной — 4 000 ₽","apply":"","intro":"В 11-м или 12-м классе нужен один из результатов"},"G02":{"need":["Поступите очно в вуз Омской области на бюджет или платно. Учитываются баллы, которые вуз зачёл при поступлении.","Это данные о выплате 2026 года за ЕГЭ 2025 года. Границу 240 баллов нужно проверить из-за расхождения в публикации."],"ways":["Три ЕГЭ. За 240–249 баллов — 30 000 ₽, 250–259 — 42 000 ₽, 260–269 — 60 000 ₽, от 270 — 120 000 ₽.","Два ЕГЭ с внутренними испытаниями. За 160–166 — 20 000 ₽, 167–172 — 28 000 ₽, 173–179 — 40 000 ₽, от 180 — 80 000 ₽."],"benefit":"Разово от 20 000 до 120 000 ₽ в зависимости от набора экзаменов и суммы баллов.","apply":"Проверьте сроки и процедуру в вузе. Известно о 84 получателях в ОмГТУ.","intro":"Выберите свой набор экзаменов"},"G04":{"need":["Выпуститесь из школы Московской области в 2026 году.","Получите по 100 баллов минимум по двум предметам ЕГЭ."],"ways":[],"benefit":"100 000 ₽ при двух и более максимальных результатах","apply":"Выплату получили 119 выпускников. Порядок подачи на следующий год нужно уточнить."},"G05":{"need":["Выпуск из школы Татарстана и хотя бы один результат 100 баллов на ЕГЭ в 2026 году."],"ways":[],"benefit":"За один результат в 100 баллов — 15 000 ₽, два — 25 000 ₽, три — 35 000 ₽","apply":"Процедуру поручено утвердить Минобрнауки Татарстана"},"G06":{"need":["Учитесь в школе Дагестана."],"ways":["100 баллов на ЕГЭ — по 100 000 ₽ за каждый такой экзамен.","По 95–99 баллов минимум по двум предметам — 100 000 ₽."],"benefit":"Премия за результаты ЕГЭ. Возможность получить обе суммы уточните в республике.","apply":"По положению о премиях правительства республики"},"G07":{"need":["Заключите целевой договор с подходящим органом власти, муниципалитетом, областным учреждением или предприятием.","Проверьте порог ЕГЭ в договоре. В одном объявлении указано «от 90», в другом — «более 90». Как считают баллы по предметам, не уточнено."],"ways":[],"benefit":"От 10 000 до 20 000 ₽ в месяц. Точную ставку проверьте в договоре.","apply":"Требуется соответствующий договор"},"G15":{"need":["Представляйте Башкортостан.","Победите или станьте призёром заключительного этапа олимпиады или конкурса из перечня Минобрнауки за 2025/26 год. Поступление в конкретный вуз не требуется."],"ways":[],"benefit":"10 000 ₽ за победу, 5 000 ₽ за призовое место","apply":"В 2026 году документы принимали 16–30 сентября. При следующем отборе проверьте новое объявление Минпросвещения республики."},"G16":{"need":["Получите 100 баллов на ЕГЭ в Башкортостане.","Поступите в вуз республики, который входит в Евразийский научно-образовательный центр."],"ways":[],"benefit":"150 000 ₽ при выполнении условий","apply":"Подать пакет документов с заявлением и согласием на обработку данных. В объявлении есть формы."},"G19":{"need":["Выпуск из школы Волгоградской области в текущем году.","Получите 100 баллов хотя бы по одному предмету ЕГЭ без повторной аттестации."],"ways":[],"benefit":"100 000 ₽ один раз, даже если стобалльных предметов несколько.","apply":""},"G20":{"need":["Нужен результат 100 баллов на ЕГЭ. Уточните требования к месту учёбы в министерстве образования Коми."],"ways":[],"benefit":"100 000 ₽. Нужно проверить, платят ли за каждый предмет.","apply":""},"G21":{"need":["Учитесь в 9–11-м классе и представляйте Дагестан.","Победите или станьте призёром олимпиады I уровня из перечня."],"ways":[],"benefit":"10 000 ₽ за каждое звание победителя или призёра.","apply":""},"F01":{"need":["Учитесь очно. На бакалавриате кандидатов обычно выдвигают со второго курса.","Нужны высокая успеваемость и подтверждённые достижения за конкурсный период.","Направление должно входить в приоритетный перечень."],"ways":[],"benefit":"30 000 ₽ в месяц","apply":"Кандидатов выдвигает вуз. В 2026 году федеральный отбор шёл с 30 апреля по 15 июня. Внутренний срок в вузе наступает раньше."},"F02":{"need":["Учитесь очно. На бакалавриате кандидатов обычно выдвигают со второго курса.","Нужны высокая успеваемость и подтверждённые достижения за конкурсный период."],"ways":[],"benefit":"20 000 ₽ в месяц","apply":"Кандидатов выдвигает вуз. В 2026 году федеральный отбор шёл с 30 апреля по 15 июня. Внутренний срок в вузе наступает раньше."},"F03":{"need":["Очное обучение. Со второго курса бакалавриата и специалитета, в магистратуре с первого. Среди кодов 38.03.01, 38.03.02, 38.03.04 и 38.03.05.","Представьте результаты учёбы и профильные работы. Нужны достижения по экономике."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F04":{"need":["Очное обучение. Филология, лингвистика, история, история искусств и культурология. На странице ВШЭ есть несогласованность во вводном тексте. Сверяйте специальность по коду.","Представьте результаты учёбы и профильные работы. Нужны достижения по филологии и культуре."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F05":{"need":["Очное обучение. В частности, юриспруденция 40.03.01 и 40.04.01. В объявлении ВШЭ допускаются бюджет и договор.","Представьте результаты учёбы и профильные работы. Нужны достижения по юриспруденции."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F06":{"need":["Очное обучение. Бакалавриат со второго курса, магистратура с первого.","Представьте результаты учёбы и профильные работы. Нужны достижения по журналистике."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F07":{"need":["Очное обучение. Специальности по перечню. В числе оснований научные публикации, грант на исследование и победы в конкурсах.","Представьте результаты учёбы и профильные работы. Нужны достижения по оборонной промышленности."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F08":{"need":["Очное обучение, бюджет или договор. Например, судебная и прокурорская деятельность. Ставка студента.","Представьте результаты учёбы и профильные работы. Нужны достижения по праву."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F09":{"need":["Очное обучение. Профильное литературное творчество или исследования. Конкретную номинацию уточнить у стипендиальной комиссии.","Представьте результаты учёбы и профильные работы. Нужны достижения по литературному творчеству или журналистике."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Подайте документы в вуз. После внутреннего отбора вуз выдвигает кандидатов в Минобрнауки."},"F10":{"need":["Очная форма. Список кодов в конкурсной документации. Ставка относится к студентам.","Электронная промышленность. Подтверждённые научные достижения и успеваемость. Не менее половины оценок отличные, остальные хорошие, без долгов."],"ways":[],"benefit":"55 000 ₽ в месяц","apply":"Конкурс через вуз. На всю Россию 50 студенческих мест. Аспирантская квота отдельная."},"F11":{"need":["Очная форма. Список кодов в конкурсной документации. Ставка относится к студентам.","Физика и радиохимия. Подтверждённые научные достижения и успеваемость."],"ways":[],"benefit":"30 000 ₽ в месяц","apply":"Конкурс через вуз. На всю Россию 25 студенческих мест. Аспирантская квота отдельная."},"F17":{"need":["Очное обучение. Со второго курса бакалавриата и специалитета. Магистратура с первого курса. Не для выпускников в году назначения.","Высокие результаты в учёбе и исследованиях. Достижения в инженерном деле."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Представить подтверждения в вуз. Всероссийский конкурсный отбор."},"F18":{"need":["Очное обучение. Коды подготовки сверить с положением.","Высокие результаты в учёбе и исследованиях. Достижения в кораблестроении."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Представить подтверждения в вуз. Всероссийский конкурсный отбор."},"F19":{"need":["Очное обучение. Профильные аккредитованные программы. Требуются отсутствие задолженностей и результаты без троек в период конкурса.","Высокие результаты в учёбе и исследованиях. Достижения в востоковедении и государственном управлении."],"ways":[],"benefit":"15 000 ₽ в месяц","apply":"Представить подтверждения в вуз. Всероссийский конкурсный отбор."},"F20":{"need":["Очное обучение. С третьего курса бакалавриата и специалитета, с первого в магистратуре.","Существенные достижения в электроэнергетике, теплоэнергетике, ядерной энергетике и технологиях."],"ways":[],"benefit":"30 000 ₽ в месяц","apply":"Конкурс, документы через вуз. 25 студенческих мест."},"F12":{"need":["Учитесь очно в одном из 75 вузов программы в магистратуре или на уровне специализированного высшего образования.","Пройдите конкурс фонда. Программа доступна при любом гражданстве."],"ways":[],"benefit":"30 000 ₽ в месяц","apply":"Заявки принимали до 15.11.2026. В сезоне 1 000 стипендий."},"F13":{"need":["Учитесь очно в вузе-партнёре и продолжайте обучение там же.","За две последние сессии нужны четвёрки и пятёрки. Допускается одна тройка.","Приложите портфолио с достижениями, например на олимпиадах, хакатонах или в общественных проектах."],"ways":[],"benefit":"5 000 ₽ в месяц","apply":"Анкета, подтверждение обучения и портфолио до 6 июля, итоги до конца октября 2026 года."},"F14":{"need":["Нужно гражданство РФ и обучение в российском вузе.","Для бакалавриата, специалитета и базового высшего образования — со второго курса. Для магистратуры и специализированного высшего — с первого.","Опишите цель или проект и подтвердите достижения. Расходы должны соответствовать правилам гранта."],"ways":[],"benefit":"300 000 ₽ разово","apply":"100 победителей. Есть общий отбор для студентов за пределами списка партнёров."},"F15":{"need":["Проверьте направление, курс и требования к занятости на дату отбора. Подать заявку могут в том числе поступающие и студенты младших курсов очной формы.","Подтвердите высокую успеваемость и научные или технические достижения."],"ways":[],"benefit":"30 000 ₽ в месяц после налогов","apply":"Конкурс по выбранному направлению, анкета и последующие этапы отбора."},"F16":{"need":["Вы уже получаете стипендию соответствующего направления Т-Образования.","Опубликуйте научную статью, которая отвечает требованиям этого направления."],"ways":[],"benefit":"До 200 000 ₽ за публикацию","apply":"По условиям отдельного положения о научных результатах."},"F22":{"need":["Базовая категория. Категорию сверяйте с курсом и уровнем обучения по регламенту сезона.","Получите медаль в финале «Я — профессионал». Одного диплома без медали недостаточно."],"ways":[],"benefit":"Золото — 200 000 ₽, серебро — 150 000 ₽, бронза — 100 000 ₽","apply":"Проверьте почту, указанную при регистрации, и направьте документы для соглашения. По правилам выплаты перечисляют до 1 ноября года финала."},"F23":{"need":["Специализированная категория. Категорию сверяйте с курсом и уровнем обучения по регламенту сезона.","Получите медаль в финале «Я — профессионал». Одного диплома без медали недостаточно."],"ways":[],"benefit":"Золото — 300 000 ₽, серебро — 200 000 ₽, бронза — 150 000 ₽","apply":"Проверьте почту, указанную при регистрации, и направьте документы для соглашения. По правилам выплаты перечисляют до 1 ноября года финала."},"C43":{"need":["Поступить на платный бизнес-бакалавриат и пройти конкурс грантов. Олимпиады дают дополнительные баллы, но сами по себе не обеспечивают грант.","В конкурсе дают до 10 дополнительных баллов за ВсОШ или победу в перечневой олимпиаде I уровня. Ещё до 10 — за интенсив или кейс-чемпионат СКОЛКОВО."],"ways":[],"benefit":"Грант на обучение — 100%, 60% или 30% от 2 200 000 ₽ в год на собственной программе и 2 000 000 ₽ в год с МФТИ. На весь срок обучения.","apply":"Анкета и тест до 12 марта 2027, физика 25 марта для совместной программы, отбор на кампусе 27 марта или 10 апреля, интервью в апреле–мае. Ориентиры 40 и 36 грантов, число может измениться."},"E13":{"need":["Не иметь российского гражданства. Выиграть олимпиаду НГТУ или стать призёром по одному из пяти предметов.","Пройти отдельный отбор на квоту Правительства России."],"ways":[],"benefit":"Обучение на бакалавриате полностью оплачивается по квоте Правительства России.","apply":"Регистрация 04.12.2026–17.01.2027, тестирование 18.01–12.02, документы 22.02–22.03.2027, квота и направление в мае–июне."},"O15":{"need":["Подтвердить достижение из списка своей школы ЦУ, пройти конкурс и подтвердить результат при поступлении. Для основного направления есть два варианта подтверждения."],"ways":["Подтвердить право на поступление без вступительных испытаний.","Набрать не меньше 255 баллов суммарно и не меньше 85 по профильной математике. Для ряда школ правила другие."],"benefit":"Конкурс определит, какую долю стоимости четырёх лет обучения покроет грант. Максимум — 100%.","apply":"Анкета, дипломы, онлайн-собеседование с задачей. При обучении в двух вузах ещё одно собеседование."},"O26":{"need":["Поступить очно на профильную программу бакалавриата или специалитета. На платном месте уточните право на выплату."],"ways":["Победа или призовое место в финале ВсОШ по профилю специальности.","Победа или призовое место в перечневой олимпиаде за 10–11 класс. Предмет и уровень должна одобрить приёмная комиссия."],"benefit":"100 000 ₽ за ВсОШ. По олимпиадам школьников 50 000 ₽ победителю и 40 000 ₽ призёру. Ежемесячно один год с начала учебного года.","apply":"Деканы по представлению ответственного секретаря приёмной комиссии, приказ ректора. Перечневые по решению комиссии."},"O27":{"need":["Быть первокурсником БГМУ и занять одно из первых трёх мест на олимпиаде «Призвание-медицина»."],"ways":[],"benefit":"1-е место 25 000 ₽, 2-е 15 000 ₽, 3-е 10 000 ₽. Ежемесячно, срок отдельно не назван.","apply":""},"W21":{"need":["Поступить на программу базового высшего образования без вступительных испытаний. На платных местах выплата не подтверждена."],"ways":[],"benefit":"30 000 ₽. Ежемесячно в течение первого семестра подтверждено для приёма 2025, в карточке 2026/27 указана ставка.","apply":"По результату поступления."},"W30":{"need":["Стать победителем или призёром финала ВсОШ либо олимпиады из перечня Минобрнауки."],"ways":[],"benefit":"250 000 ₽ в год. Годовая сумма, график выплат не указан.","apply":""},"O41":{"need":["Поступить на очное платное обучение с дипломом победителя или призёра олимпиады. Список олимпиад и программ нужно проверить у вуза."],"ways":[],"benefit":"Скидка — 10%. Первый год.","apply":"Представить диплом."},"E26":{"need":["Поступить без вступительных испытаний на бюджет первого курса с дипломом победителя или призёра перечневой олимпиады за 2022–2026 годы."],"ways":[],"benefit":"20 000 ₽ до начисления районного коэффициента. Ежемесячно с 01.09.2026 по месяц завершения первой промежуточной аттестации.","apply":"Назначают директора институтов по приказу, без отдельного конкурса в п. 1.1.1."},"O09":{"need":["Поступить на соответствующее бюджетное направление бакалавриата ИТМО. Одного участия в ITMO Priority недостаточно."],"ways":["Победить в профильной международной олимпиаде или ВсОШ. Призовое место не подтверждает эту ставку.","Набрать 100 баллов ЕГЭ по каждому из двух или более профильных предметов."],"benefit":"100 000 ₽ в месяц. Вуз указывает 1 млн ₽ за первый год. Дальше сумма меняется.","apply":"Заполните анкету ITMO Priority, свяжитесь с менеджером и представьте документы. Проверьте, подходит ли ваша программа для выплаты."},"O10":{"need":["Переехать из другого города для учёбы на бакалавриате ИТМО. У дороги и общежития могут быть разные условия."],"ways":["Победа или призовое место на ВсОШ.","Участие в сборной России на международной олимпиаде.","100 баллов ЕГЭ минимум по двум профильным предметам."],"benefit":"Грант на дорогу, место в общежитии в центре. Сумма и бесплатность проживания не заявлены. При переезде.","apply":"Заявка на сайте программы. Анкета и согласование поездки с менеджером."},"W11":{"need":["Учиться очно на бюджете первого курса. Уточните, в каких случаях обязательно поступить без вступительных испытаний."],"ways":["Победить или стать призёром в финале ВсОШ либо олимпиаде по правилам Минобрнауки.","Войти в сборную России на международной олимпиаде по школьному предмету.","Отдельное основание — реальные 100 баллов ЕГЭ."],"benefit":"13 440 ₽, старостам 13 940 ₽. В обоих случаях прирост к соответствующей обычной ставке 11 200 ₽. Ежемесячно, ставки на календарный 2026 год.","apply":""},"O25":{"need":["Поступить очно на бакалавриат или специалитет на бюджете либо по договору. Сумма зависит от того, как использован диплом."],"ways":["Зачисление по диплому победителя или призёра финала ВсОШ.","Зачисление по диплому олимпиады Минобрнауки.","Зачёт 100 баллов за олимпиаду при ЕГЭ от 75 по предмету. Творческие и профессиональные испытания исключены."],"benefit":"ВсОШ 15 000 ₽ победителю и 10 000 ₽ призёру. Олимпиады по порядку Минобрнауки 7 000 и 5 000 ₽. За поступление с олимпиадными 100 баллами 3 000 ₽. Ежемесячно 1-й семестр, с продлением на 2-й.","apply":"ИТ-служба передаёт список до 1 сентября. Представление проректора и приказ ректора."},"C27":{"need":["Поступить очно на бюджет бакалавриата или специалитета. Диплом победителя или призёра финала ВсОШ либо перечневой олимпиады должен давать особое право по правилам МГПУ."],"ways":[],"benefit":"20 000 ₽. Ежемесячно в течение первого учебного года.","apply":"Список из управления приёма в течение 10 дней с приказов о зачислении, приказ ректора."},"C09":{"need":["Поступить на физический факультет и пройти конкурс. До 100 мест."],"ways":["Победа или призовое место в финале ВсОШ.","Победа в перечневой олимпиаде I–II уровня по физике или астрономии в год поступления.","100 баллов ЕГЭ по физике в год поступления.","Другие научные и олимпиадные достижения по физике."],"benefit":"15 000 ₽. Ежемесячно учебный год.","apply":"До 100 мест. Заявление и сканы до 07.09.2026 через «Цифровой Университет», комиссия и учёный совет."},"O42":{"need":["Поступить на платное обучение с дипломом победителя или призёра «Граней разума». Условия опубликованы для филиала в Пензе."],"ways":[],"benefit":"Скидка — 10%. Первый год с ежегодным продлением.","apply":"Подтвердить статус."},"O43":{"need":["До поступления победить или стать призёром WorldSkills Russia, International или Europe. Льгота указана для платного обучения в пензенском филиале."],"ways":[],"benefit":"Скидка — 50%. Весь срок обучения.","apply":"Подтвердить статус."},"C26":{"need":["Поступить без вступительных испытаний на направление, указанное в приложениях к правилам приёма."],"ways":["Диплом ВсОШ или соответствующий международный результат.","Перечневая олимпиада за 10–11 класс и ЕГЭ от 75 по нужному предмету. Для архитектуры, градостроительства и дизайна требуется победа."],"benefit":"15 000 ₽. Ставка первого семестра.","apply":"Учитывают зачисление без вступительных испытаний."},"O37":{"need":["Поступить на платную программу МосАП и документально подтвердить достижение. Скидку переоформляют каждый год."],"ways":["Победить в финале ВсОШ.","Войти в сборную России на международной олимпиаде по школьному предмету.","Подпадать под отдельные условия для всеукраинских олимпиад или сборных Украины. Проверьте требование к гражданству в пункте 3."],"benefit":"Скидка — 100%. Весь срок с ежегодным переоформлением.","apply":"Заявление и подтверждающие документы в приёмную комиссию."},"C33":{"need":["Поступить платно и получить баллы за индивидуальные достижения. Один и тот же диплом нельзя использовать и для этой скидки, и для особого права."],"ways":["Олимпиада школьников за 10–11 класс.","Победа или призовое место на этапе ВсОШ за 10–11 класс по предмету первого или второго приоритета.","Другой конкурс или сертификат из таблицы достижений."],"benefit":"Каждый балл даёт скидку 1%, всего до 10%. Срок действия уточните у вуза.","apply":"Документы об индивидуальных достижениях и заключение договора до 18:00 02.09."},"C36":{"need":["Победить во Всероссийской олимпиаде и поступить очно на платное место. Этап олимпиады нужно уточнить."],"ways":[],"benefit":"Скидка — 50%. Первый семестр первого курса.","apply":"Заявление о скидке по соответствующему основанию."},"O01":{"need":["Получить аттестат в год поступления и стать первокурсником базового высшего образования. Учитывают результаты не старше четырёх лет. Для платных мест нужна проверка."],"ways":["Участие в сборной РФ на официальной международной олимпиаде или медаль в составе иностранной сборной.","Победа или призовое место в финале ВсОШ по предмету из списка МФТИ. Использовать право на приём без экзаменов не обязательно."],"benefit":"67 300 ₽ сборной, 42 300 ₽ победителю ВсОШ, 12 300 ₽ призёру. Ежемесячно с сентября по январь, при продлении с февраля по июнь.","apply":"Список из приёмной комиссии либо заявление с документами, сборные проходят проверку. Комиссия, приказ, лимит финансирования."},"E01":{"need":["Поступить без вступительных испытаний по диплому победителя или призёра."],"ways":["Финал ВсОШ.","Перечневая олимпиада I–III уровня и от 75 баллов по профильному ЕГЭ."],"benefit":"Финал ВсОШ до 30 000 ₽, РСОШ 25 000 ₽. Ежемесячно, 1-й курс, число месяцев не указано.","apply":"Отдельная заявка не указана."},"C08":{"need":["Поступить без вступительных испытаний на очное бюджетное место в головном вузе и пройти конкурс. Учитывают дипломы за 10–11 класс."],"ways":["Победа или призовое место в финале ВсОШ.","Победа или призовое место в перечневой олимпиаде любого уровня. Порог 270 баллов относится к другому конкурсу."],"benefit":"До 150 000 ₽, два платежа 100 000 и 50 000 ₽. Октябрь и апрель, максимум 10 месяцев первого курса.","apply":"Автоматическое участие при согласии. Конкурс до 245 стипендий на оба трека. Учитываются класс, индивидуальные достижения и средний балл аттестата, затем решение комиссии."},"C20":{"need":["Поступить на бакалавриат или специалитет без вступительных испытаний как победитель или призёр ВсОШ либо перечневой олимпиады. За 100 по ЕГЭ действует другая ставка."],"ways":[],"benefit":"125 000 ₽ за семестр. Сумма за первый семестр.","apply":"Учитывают зачисление без вступительных испытаний, отдельный конкурс не указан."},"O02":{"need":["Поступить на одну из программ ФКН из списка ниже, на бюджет или по договору.","Победить или стать призёром финала ВсОШ по предмету, который даёт на этой программе право поступить без экзаменов. Самим правом можно не пользоваться."],"ways":[],"benefit":"20 000 ₽ победителю, 12 000 ₽ призёру. Ежемесячно весь 1 курс, 1 сентября — 31 августа.","apply":"Оригинал согласия в учебный офис до 5 сентября, приказ декана.","listText":"Дизайн и разработка информационных продуктов, КНАД, ПМИ, прикладной анализ данных, программная инженерия, проектирование интеллектуальных робототехнических систем, разработка игр и цифровых продуктов"},"O03":{"need":["Поступить на подходящую программу ФКН с медалью IOI, IMO или IPhO любого достоинства.","Победителям ВсОШ по соответствующим предметам эту выплату не назначают, для призёров ставка ниже."],"ways":[],"benefit":"20 000 ₽ без соответствующего диплома ВсОШ, 8 000 ₽ при призёрстве, победителю ВсОШ не назначается. Ежемесячно на 12 месяцев, с сентября по август или после получения медали.","apply":"Заявление в оригинале до 5 сентября или в течение 10 календарных дней после возникновения основания по п. 1.4 порядка. Приказ декана."},"O07":{"need":["Использовать право на зачисление без экзаменов по диплому олимпиады из таблицы ВШЭ.","Учиться платно и полностью дистанционно на программе «Программные системы и автоматизация процессов разработки» или «Управление бизнесом»."],"ways":[],"benefit":"Скидка — 10%. Первый учебный год.","apply":"При заключении договора уточнить порядок."},"O08":{"need":["Победить или стать призёром регионального этапа ВсОШ в 9–11 классе и поступить платно на одну из программ ВШЭ из списка ниже."],"ways":[],"benefit":"Скидка — 25%. Первый учебный год.","apply":"Письменное заявление в приёмную комиссию с подтверждением до 1 сентября 2026, лично или дистанционно.","listText":"Компьютерные науки и технологии (бизнес-информатика, ПМИ, программная инженерия), международная программа по бизнесу и экономике, технологии искусственного и дополненного интеллекта, филология, фундаментальная и прикладная лингвистика, юриспруденция"},"O34":{"need":["Поступить платно на международную программу по экономике и финансам МИЭФ. Процент зависит от предмета, класса и результата."],"ways":["25% за профильный диплом ВсОШ или «Высшей пробы», медаль международной олимпиады по экономике либо диплом Международной олимпиады молодёжи по математике.","15% за другие предметы ВсОШ или Международной олимпиады молодёжи либо диплом суперфинала кейс-чемпионата.","10% за участие в суперфинале или другие профили «Высшей пробы»."],"benefit":"Скидка 10%, 15% или 25% на первый год от цены 1 170 000 ₽.","apply":"На основании достижения. Порядок см. критерии по ссылке."},"O47":{"need":["Поступить на платный онлайн-бакалавриат «Компьютерные науки и анализ данных». Сначала оплатить первый семестр полностью."],"ways":["Диплом национального финала по подходящему предмету за 8–11 класс, включая ВсОШ.","Другая олимпиада из приложения за 11 класс, диплом не старше четырёх лет.","От 550 взвешенных баллов."],"benefit":"Скидка — 25% от годовой стоимости. По тарифу 640 000 ₽ экономия 160 000 ₽. Первый учебный год.","apply":"Заявление в учебный офис не позднее 05.09.2026. Сначала полная оплата первого семестра, затем возврат либо зачёт. Академсовет, допсоглашение, приказ декана."},"C17":{"need":["Поступить на бюджет в московский кампус МИФИ, на бакалавриат или специалитет."],"ways":["Диплом победителя или призёра ВсОШ либо другой олимпиады школьников.","Результат по ЕГЭ. Для соответствующих ставок действуют пороги 300 и 285 баллов."],"benefit":"20 000 ₽ победителям и призёрам ВсОШ, 6 000 ₽ другим победителям и призёрам олимпиад школьников. Ежемесячно, сентябрь 2026 – январь 2027.","apply":"Тариф по категории, отдельный конкурс не назван."},"C18":{"need":["Учиться на бюджете бакалавриата или специалитета в филиале МИФИ."],"ways":["Победа или призовое место на олимпиаде школьников. Список олимпиад нужно уточнить.","От 240 баллов ЕГЭ."],"benefit":"5 500 ₽. Ежемесячно, сентябрь 2026 – январь 2027.","apply":""},"C19":{"need":["Поступить на бюджет и попасть в число 50 лучших по сумме результатов входного контроля по физике, математике и информатике. Чтобы участвовать, нужен один из двух вариантов."],"ways":["Поступить без вступительных испытаний.","Набрать не меньше 260 баллов ЕГЭ."],"benefit":"20 000 ₽. Ежемесячно, первый семестр до 31.01.2027.","apply":"Пройдите входной контроль по трём предметам. Для отбора важна сумма результатов."},"E28":{"need":["Победить или стать призёром олимпиады «Будущие исследователи — будущее науки».","Учиться очно и платно в головном вузе. Договор заключает физическое лицо."],"ways":[],"benefit":"Скидка 30% на первый год обучения в 2026–2027 учебном году.","apply":"Если есть несколько оснований, поступающий выбирает одно."},"E29":{"need":["Быть иностранным гражданином или лицом без гражданства и победить или стать призёром «Лобачевский","RU».","Учиться очно и платно в головном вузе. Договор заключает физическое лицо."],"ways":[],"benefit":"Скидка 30% на первый год обучения в 2026–2027 учебном году.","apply":""},"C10":{"need":["Подать заявление на бюджет без вступительных испытаний по профильной олимпиаде и пройти платный конкурс на ту же очную программу из списка Академии.","Если зачислят на любое бюджетное место в Академии, льготу отменят."],"ways":[],"benefit":"Скидка и грант вместе покрывают 100% стоимости обучения. Для призёров «Конвергентной журналистики» только за первый год, для остальных указанных программ — на весь срок.","apply":"Пройти платный конкурс. Заявка и согласие до 12:00 МСК 01.08.2026, не отзывать по 31.08. Подписать за 5 календарных дней, оригиналы до 10.09."},"C11":{"need":["Победить или стать призёром конкурса ИОН «АбитурИОН» в 10–11 классе и поступить в ИОН платно. Для скидки 20% нужны и победа, и минимум 225 баллов без учёта достижений."],"ways":[],"benefit":"Скидка — 20% победителю при 225+ баллах, 10% прочим победителям и призёрам. Первый учебный год.","apply":"Пройдите конкурс работ ИОН. Победа или призовое место дают возможность получить скидку, но не гарантируют её."},"C12":{"need":["Поступить платно и очно в СЗИУ. Диплом победителя или призёра должен давать право поступить на бюджет без экзаменов по этому профилю.","Подать заявление, пока есть свободная квота."],"ways":[],"benefit":"Скидка — 50%. Один учебный год.","apply":"Заявление до конца кампании при свободной квоте. Возможна досрочная остановка, в т.ч. по порогу 20% платного набора."},"C13":{"need":["Занять одно из первых пяти мест в конкурсе из списка СЗИУ, пройти отбор на очное платное обучение и подать заявление, пока есть квота."],"ways":[],"benefit":"Скидка — 10% за 1–3 места, 5% за 4–5 места. Один учебный год.","apply":"Заявление до конца кампании при свободной квоте. Возможна досрочная остановка при пороге 20% платного набора."},"O23":{"need":["Стать первокурсником с дипломом победителя или призёра финала ВсОШ либо перечневой олимпиады. Доплата к академической стипендии, для платников не подтверждена."],"ways":[],"benefit":"35 000 ₽ за ВсОШ, 30 000 ₽ за перечень. Ежемесячно с 1 сентября до окончания первой промежуточной аттестации.","apply":"Приказ ректора."},"C01":{"need":["Впервые поступить без вступительных испытаний очно на бюджет подходящей программы РУДН. Для граждан РФ и соотечественников."],"ways":["Диплом победителя или призёра финала ВсОШ за 9–11 класс.","Диплом победителя или призёра перечневой олимпиады I–III уровня за 10–11 класс и профильный ЕГЭ от 75 баллов."],"benefit":"ВсОШ 25 000 ₽ победителю, 20 000 ₽ призёру. Перечень I / II / III уровня 16 000 / 15 000 / 14 000 ₽ соответственно. Ежемесячно, с сентября до окончания программы при продлении.","apply":"Списки по приказам зачисления до 10.09, без отдельной заявки."},"C02":{"need":["Победить в заключительном этапе ВсОШ по химии, физике, математике или информатике за 9–11 класс. Призового места недостаточно.","Впервые поступить в РУДН очно на бюджет без вступительных испытаний. Для граждан РФ и соотечественников."],"ways":[],"benefit":"За первый курс в сумме 1 000 000 ₽. Со второго курса по 25 000 ₽ в месяц при продлении. Заменяет обычную ставку «Лиги стипендий».","apply":"По зачислению."},"C03":{"need":["Поступить очно на бюджет без вступительных испытаний на программу из списка РУДН."],"ways":["Диплом победителя или призёра финала ВсОШ за 9–11 класс.","Диплом победителя или призёра перечневой олимпиады I–III уровня за 10–11 класс и профильный ЕГЭ от 75 баллов."],"benefit":"100% стоимости дополнительной программы. Первый семестр с продлением.","apply":"Списки по зачислению, договор."},"C04":{"need":["Поступить очно на бюджет без вступительных испытаний, учиться на программе «Переводчик» и пройти конкурс."],"ways":["Диплом победителя или призёра финала ВсОШ за 9–11 класс.","Диплом победителя или призёра перечневой олимпиады I–III уровня за 10–11 класс и профильный ЕГЭ от 75 баллов."],"benefit":"На втором курсе можно бесплатно изучать один язык — хинди, суахили или малайский.","apply":"Пройдите конкурс на языковую программу."},"C05":{"need":["Пройти конкурс на грант на подходящую платную программу. Для соотечественников без гражданства РФ условия на сайте и в приказе расходятся."],"ways":["Подать заявление на приём без экзаменов по подходящей олимпиаде исключительно в РУДН.","Пройти по баллам. На отдельных программах нужен результат от 290 либо от 387."],"benefit":"Грант на обучение — 100% стоимости. Весь срок обучения при соблюдении договора.","apply":"Заявка на сайте с 20.06 до 04.08, резерв до 18.08. Согласие и конкурс комиссии."},"C06":{"need":["Быть гражданином РФ и победить в конкурсе «Экология – дело каждого!».","Набрать от 220 баллов без индивидуальных достижений и пройти отбор на одну из двух программ Института экологии. При наличии права на приём без экзаменов обязательно выбрать РУДН."],"ways":[],"benefit":"Грант на обучение — 100% стоимости. Весь срок обучения при соблюдении договора.","apply":"Один грант из трёх по институту. Заявка до 04.08, резерв до 18.08."},"C07":{"need":["Выиграть грант РУДН на оплату очного бакалавриата или специалитета. По олимпиадной ветви гранта требуется поступление без вступительных испытаний."],"ways":[],"benefit":"Отдельная стипендия до конца первого семестра. Размер для набора 2026 года нужно уточнить.","apply":"После выигрыша гранта."},"C28":{"need":["Поступить на первый курс РУДН платно и очно. Для граждан России и стран СНГ."],"ways":["Победа или призовое место на региональном этапе ВсОШ. Уточните требование к ЕГЭ — в 2025 году требовали от 75, в приказе 2026 порог не указан.","Победа или призовое место на заключительном этапе ВсОШ."],"benefit":"Скидка — 25% за региональный, 50% за заключительный этап. Первый год.","apply":""},"C30":{"need":["Войти в тройку лучших в школьной секции «Бухучет вокруг нас» и поступить платно и очно на «Бизнес-консалтинг, цифровой учет и аудит». Для граждан России и стран СНГ."],"ways":[],"benefit":"Скидка — 1-е место 20%, 2-е 15%, 3-е 10%. Первый курс.","apply":""},"C21":{"need":["Учиться очно на бюджете бакалавриата или специалитета. Ставка зависит от основания."],"ways":["Поступить без экзаменов как победитель или призёр финала ВсОШ либо олимпиады школьников.","Получить 100 баллов ЕГЭ по одному из вступительных предметов."],"benefit":"20 000 ₽ в месяц за поступление без вступительных испытаний или 10 000 ₽ в месяц по ЕГЭ для набора 2026 года. Назначают на год.","apply":"Представление начальника приёмной комиссии и проректора."},"W07":{"need":["Поступить на первый курс без вступительных испытаний."],"ways":["Победить на ВсОШ. Для призёра ставка 150 000 ₽ не подтверждена.","Использовать диплом перечневой олимпиады для зачисления без экзаменов."],"benefit":"150 000 ₽ победителям ВсОШ, 100 000 ₽ за перечневую. Разово на первом курсе.","apply":"По факту соответствующего зачисления, конкурс не назван."},"W08":{"need":["Стать первокурсником и получить по олимпиаде право на зачёт 100 баллов по предмету, кроме русского языка. Речь об олимпиадной льготе, а не о результате ЕГЭ."],"ways":[],"benefit":"50 000 ₽. Разово, первый курс.","apply":"По основанию 100 баллов, конкурс не указан."},"W09":{"need":["Поступить на первый курс. Только зачёт олимпиадных 100 баллов права на эту стипендию не даёт."],"ways":["Победа или призовое место на ВсОШ. Уточните требования к зачислению.","Поступление без экзаменов как победитель или призёр перечневой олимпиады."],"benefit":"15 000 ₽ в месяц за ВсОШ, 10 000 ₽ за перечневую. Сентябрь–январь, пять месяцев.","apply":"Отдельный конкурс не назван."},"W10":{"need":["Участвовать в программе «Первокурсник». Скидка действует на дополнительный курс английского для переводчиков, основной диплом она не оплачивает."],"ways":["Поступить без экзаменов по перечневой олимпиаде.","Получить по олимпиаде право на зачёт 100 баллов по предмету, кроме русского языка."],"benefit":"Скидка на дополнительный курс — 20% за поступление без экзаменов по перечневой олимпиаде или 5% за зачёт 100 баллов. Абонемент «Аквамед» действует с 1 сентября 2026 по 31 мая 2027 года.","apply":""},"E12":{"need":["Быть иностранным гражданином или лицом без гражданства, закончить школу или выпускаться в этом году.","Победить в Open Doors. Для призёров гарантия не подтверждена."],"ways":[],"benefit":"Бесплатное обучение и при необходимости год русского языка. В общежитии есть приоритет, но проживание платное.","apply":"Иностранцы и лица без гражданства, включая соотечественников за рубежом. Заявка 20.08–13.11.2026, 2 этапа, итоги 21.12.2026."},"W23":{"need":["Быть выпускником 2026 года, победить в конкурсе «Лидер школы» и заключить соглашение.","Поступить на бюджет без вступительных испытаний по диплому победителя или призёра олимпиады приоритетного профиля."],"ways":[],"benefit":"100 000 ₽. Однократно после первой сессии.","apply":"Конкурс, соглашение о намерениях, регистрация и поступление без вступительных испытаний."},"E20":{"need":["Поступить на бакалавриат или специалитет. Вуз сообщает о возможности получить стипендию, автоматическое назначение не подтверждено."],"ways":["Поступить без экзаменов по диплому победителя или призёра финала ВсОШ либо перечневой олимпиады.","Получить 100 баллов ЕГЭ."],"benefit":"13 000 ₽. Ежемесячно 01.09.2026–31.01.2027, пять месяцев.","apply":"Процедура не раскрыта, вуз пишет о праве претендовать."},"O30":{"need":["Поступить на бюджет без вступительных испытаний по ВсОШ, перечневой олимпиаде или в составе сборной РФ. Уточните, нужно ли заявление и подтверждение нуждаемости."],"ways":[],"benefit":"100 000 ₽ материальной поддержки. Ежемесячно первый семестр.","apply":"Раздел 8 о матподдержке, уточнить заявление и подтверждение нуждаемости."},"O22":{"need":["Поступить на очное место за счёт федерального бюджета без экзаменов по диплому победителя или призёра финала ВсОШ либо олимпиады из перечня Минобрнауки."],"ways":[],"benefit":"60 000 ₽ в месяц, 300 000 ₽ за пять месяцев. С сентября 2026 по январь 2027.","apply":"Для зачисленных. В релизе свыше 200 получателей всех категорий."},"W06":{"need":["Поступить без экзаменов на очное место за счёт федерального бюджета."],"ways":["Победа или призовое место на ВсОШ либо участие в международной олимпиаде в составе сборной.","Диплом победителя или призёра перечневой олимпиады."],"benefit":"20 000 ₽ за ВсОШ или сборную, 15 000 ₽ за перечневые. С 01.09.2026, конечная дата в приказе не названа.","apply":"Размеры закреплены приказом, отдельный конкурс не упомянут."},"O24":{"need":["Победить в олимпиаде и поступить по ней без экзаменов на очное бюджетное место. Для призёров выплата не подтверждена."],"ways":[],"benefit":"48 000 ₽. Разово с одной из стипендий.","apply":""},"W01":{"need":["Поступить очно на федеральный бюджет бакалавриата или специалитета."],"ways":["Победить или стать призёром финала перечневой олимпиады и поступить по ней без экзаменов.","Победить или стать призёром финала ВсОШ.","Войти в сборную России на международной олимпиаде по школьному предмету.","Набрать 290–300 баллов за три экзамена."],"benefit":"120 000 ₽ до НДФЛ. Однократно в осеннем семестре.","apply":"Список по приказам зачисления без отдельного конкурса."},"W02":{"need":["Получить основной грант I или II уровня, учиться очно за счёт федерального бюджета и сдать первую сессию на одни пятёрки. Выплата зависит от финансирования."],"ways":[],"benefit":"50 000 ₽ до НДФЛ. Однократно во втором семестре.","apply":"При наличии основного гранта и успешной аттестации. По результатам первой сессии."},"W03":{"need":["Поступить в пределах бюджетных мест на бакалавриат или специалитет."],"ways":["Победить или стать призёром финала перечневой олимпиады и поступить по ней без экзаменов.","Победить или стать призёром финала ВсОШ.","Участвовать в международной олимпиаде в составе сборной РФ."],"benefit":"Бесплатный бассейн СК «Политехник», приоритет в общежитии и на путёвку на базу отдыха. Первый учебный год.","apply":""},"W26":{"need":["Поступить платно и предъявить диплом за одно из трёх первых мест олимпиады «Азимут»."],"ways":[],"benefit":"Скидка — 25% за первое место, 20% за второе, 15% за третье. Один семестр.","apply":"Предъявить диплом."},"W27":{"need":["Поступить на платный бакалавриат с дипломом победителя или призёра олимпиады из перечня Минобрнауки текущего года."],"ways":[],"benefit":"Скидка — 10%. Один семестр.","apply":"Предъявить диплом."},"W28":{"need":["Поступить на платное обучение в Барнауле и занять одно из трёх первых мест в номинации."],"ways":["Олимпиада «Азимут».","Конкурс «Эссе по международному бизнесу» на английском языке."],"benefit":"Скидка — 25%, 20%, 15% за I, II, III места. Для экономики экономия 8 000, 6 400 или 4 800 ₽. Один семестр.","apply":"Предъявить диплом."},"W29":{"need":["Поступить на платный бакалавриат в Барнауле с дипломом победителя или призёра олимпиады из перечня Минобрнауки текущего года."],"ways":[],"benefit":"Скидка — 10%. Для экономики 3 200 ₽ от тарифа 32 000 ₽, для юриспруденции 3 800 или 3 500 ₽. Один семестр.","apply":"Предъявить диплом."},"E07":{"need":["Поступить без вступительных испытаний, очно на бюджет головного вуза."],"ways":["Диплом победителя или призёра заключительного этапа ВсОШ.","Участие в международной олимпиаде по школьному предмету в составе официальной сборной РФ или Украины."],"benefit":"Премия 100 000 ₽, сувениры, курс повышения квалификации до 36 часов или языковой курс, улучшенное общежитие иногородним. Разовая, до 31.12.2026.","apply":"По спискам вуза. По заявлению — сувениры до 31.12, курс в любой год, SIM-карта с бесплатным интернетом на I семестр и общежитие на срок очного обучения."},"E08":{"need":["Стать победителем или призёром подходящей олимпиады и поступить очно на бюджет головного вуза. Принимают перечневые, IV этап всеукраинской и республиканскую олимпиаду."],"ways":["Использовать право на приём без экзаменов или зачёт 100 баллов.","Заявить диплом как индивидуальное достижение и набрать не меньше 93 по профильному экзамену при зачислении."],"benefit":"В первом семестре ежемесячно 24 000 ₽ по данным приёмной комиссии. В приказе 20 000 ₽ без районного коэффициента. Также предусмотрены сувениры, улучшенное общежитие иногородним и SIM-карта с бесплатным интернетом.","apply":"Списки передаёт офис нового набора. По заявлению — сувениры до 31.12, интернет на I семестр, общежитие на срок очного обучения."},"E09":{"need":["Быть иногородним гражданином РФ, нуждаться в поддержке и поступить очно на бюджет головного вуза.","Выполнить условия «Амбассадора успеха» или «Лидера перспектив» и подтвердить расходы на дорогу."],"ways":[],"benefit":"Документально подтверждённые расходы до 15 000 ₽. Однократно к началу учебного года.","apply":"Заявление в институт до 30.09.2026, подтверждение адреса и билеты от него в Красноярск с 20.06 до 05.09.2026 включительно."},"O29":{"need":["Поступить на первый курс и стать победителем или призёром регионального или заключительного этапа ВсОШ либо олимпиады из перечня текущего года. За ЕГЭ действует отдельная категория."],"ways":[],"benefit":"19 370 ₽ с районным коэффициентом. На осенний семестр с 1 сентября. Частота в п. 2 не указана прямо.","apply":"По приказу, квота не названа."},"E02":{"need":["Поступить на бакалавриат или базовое высшее образование с дипломом победителя или призёра олимпиады."],"ways":["Поступить без экзаменов по диплому финала ВсОШ или перечневой олимпиады.","Иностранному дипломанту поступить по квоте Правительства РФ.","Иметь диплом и 100 баллов по профильному предмету. Для этого варианта ставка 10 000 ₽."],"benefit":"До конца первой сессии ежемесячно почти 20 000 ₽ с районным коэффициентом для поступивших без экзаменов и иностранцев по квоте. Дипломантам со 100 баллами по профилю — 10 000 ₽ в месяц.","apply":"Категории установлены вузом, отдельный конкурс не объявлен."},"E30":{"need":["Победить в олимпиаде об истории ТГУ «Альма-матер» и поступить на бюджет в 2026 году. Призёрам дают баллы без стипендии."],"ways":[],"benefit":"Стипендия на первый семестр. В анонсе сумму ещё не назвали.","apply":"Отдельного конкурса не заявлено."},"O28":{"need":["Поступить без вступительных испытаний на бакалавриат или специалитет ТИУ. Уточните у вуза, есть ли ограничение по форме оплаты."],"ways":["Победа или призовое место на заключительном этапе ВсОШ либо участие в профильной международной олимпиаде в сборной РФ.","Победа на юниорском национальном чемпионате «Профессионалы».","Победа или призовое место в перечневой олимпиаде."],"benefit":"1 000 000 ₽ за финал ВсОШ или сборную РФ, 500 000 ₽ за «Профессионалы», 250 000 ₽ за перечневую. Сумма за 1-й год. Помесячная разбивка не установлена.","apply":"Стипендию назначают по данным зачисления без вступительных испытаний."},"E03":{"need":["Поступить на первый курс без вступительных испытаний по олимпиаде. Список подходящих олимпиад на странице не указан."],"ways":[],"benefit":"130 000 ₽ за весь интервал. В пакет входят спортивный абонемент до конца 2026 года, путёвка в санаторий, улучшенное общежитие иногородним, проезд на финалы студенческих соревнований. Сентябрь 2026 — январь 2027, график по месяцам не раскрыт.","apply":"Другой отбор не заявлен."},"E06":{"need":["Поступить на первый курс без вступительных испытаний."],"ways":["Победа или призовое место в финале ВсОШ.","Участие в международной олимпиаде по школьному предмету в составе сборной РФ."],"benefit":"26 000 ₽. Ежемесячно на первом курсе, точный срок не назван.","apply":"Дополнительный отбор не указан."},"E33":{"need":["Стать первокурсником УГМУ с дипломом победителя или призёра заключительного этапа ВсОШ. За стобалльные ЕГЭ есть отдельная выплата."],"ways":[],"benefit":"20 000 ₽ за финал ВсОШ. Однократно при поступлении.","apply":"Порядок не указан."},"E34":{"need":["Стать первокурсником УГМУ с дипломом победителя или призёра финала ВсОШ и получать государственную академическую стипендию. Из нескольких надбавок назначают наибольшую."],"ways":[],"benefit":"15 000 ₽ сверх государственной академической стипендии. Первый семестр с продлением, график не указан.","apply":"Выбирается одно наибольшее основание."},"E22":{"need":["Поступить на бюджет в 2026 году. Вуз упоминает победителей конкурса эссе «Я — студент УлГТУ» и медалистов. Уточните, нужны ли и победа, и аттестат с отличием."],"ways":[],"benefit":"2 000 ₽. Ежемесячно с сентября 2026 по январь 2027, 10 000 ₽ при назначении.","apply":"Заявка и эссе до 03.09.2026. Сочетание требований аттестата с отличием и победы уточнить."},"O18":{"need":["Поступить на ИТ-бакалавриат с дипломом победителя или призёра подходящей олимпиады. Сверьте профиль и ставку с вузом."],"ways":["ВсОШ по информатике, математике, физике или указанным направлениям технологии.","Перечневая олимпиада I–III уровня за 9–11 класс по профилю из списка."],"benefit":"ВсОШ по информатике 150 000 ₽ при поступлении. Остальные подходящие ВсОШ и I уровень РСОШ 100 000 ₽, II — 75 000 ₽, III — 50 000 ₽. Разово при поступлении.","apply":"При поступлении, отдельный порядок не приведён."},"O19":{"need":["Поступить на ИТ-бакалавриат с подтверждённой победой или призовым местом в одном из соревнований по программированию из списка ниже.","Вуз называет страны СНГ и дальнего зарубежья. Допуск граждан РФ нужно проверить."],"ways":[],"benefit":"Грант покрывает 100% стоимости обучения. Также предусмотрена стипендия, размер и срок нужно уточнить.","apply":"Требуется документ. Доступность для граждан РФ не установлена.","listText":"Победители и призёры из стран СНГ и дальнего зарубежья. ICPC, IOI, Yandex Cup, EJOI, IZO, EGOI, IATI, RMI, BOI, CEOI, APIO, Meta Hacker Cup. Учитывать здесь только доступные до поступления достижения"},"O20":{"need":["Получить диплом за 9–11 класс из списка университета и подтвердить льготу. Порог в 75 баллов для зачисления без экзаменов не указан как условие собеседования."],"ways":["Заключительный этап ВсОШ.","Перечневая олимпиада I–III уровня.","Олимпиада Иннополиса по одному из указанных профилей."],"benefit":"Можно пропустить два этапа отбора и сразу пройти на собеседование. Сам грант и процент оплаты определят отдельно.","apply":"После подтверждения льготы автоматический допуск к собеседованию, получение денег не гарантировано."},"O11":{"need":["Поступить очно на сетевую программу с НЕЙМАРК из ежегодного списка Нижегородской области. Дипломы учитывают за 9–11 класс."],"ways":["Победить или стать призёром финала ВсОШ или перечневой олимпиады I–III уровня по информатике, математике или физике.","Победить или стать призёром финала «Больших вызовов», олимпиады Лелюха или олимпиады НЕЙМАРК по программированию.","Отдельный путь — 280 баллов за три предмета. Ставку по баллам уточните отдельно."],"benefit":"60 000 ₽ в месяц за финал ВсОШ. 30 000 ₽ за перечень I–III или «Большие вызовы». За олимпиады Лелюха и НЕЙМАРК 30 000 ₽ победителю, 15 000 ₽ призёру. Ежемесячно с 1 сентября, с 1 февраля после проверки оценок. Только 1 курс.","apply":"Вуз передаёт список с доказательствами до 30 сентября. Приказ министерства."},"O12":{"need":["Поступить очно на сетевую программу с НЕЙМАРК из регионального списка. Дипломы учитывают за 9–11 класс."],"ways":["Победить или стать призёром финала ВсОШ либо перечневой олимпиады I–III уровня по математике, информатике или физике.","Стать победителем или призёром финала «Больших вызовов».","Альтернативное основание — 280 баллов за три предмета. Уточните, предусмотрена ли тогда разовая часть и каков её размер."],"benefit":"250 000 ₽ за финал ВсОШ, 150 000 ₽ за перечень или «Большие вызовы». Разово на первом курсе, точный день перечисления не установлен.","apply":"Вместе с ежемесячной стипендией по списку вуза до 30 сентября."},"E10":{"need":["Для Химико-технологического института УрФУ подтверждены суммы, график на текущий набор нужно уточнить."],"ways":["Поступить без вступительных испытаний как победитель или призёр финала ВсОШ.","Поступить по диплому победителя или призёра перечневой олимпиады. В прошлую кампанию требовалось зачисление без экзаменов."],"benefit":"30 000 ₽ по ВсОШ, 20 000 ₽ за перечень. Ежемесячно по описанию программы 2025, карточка ХТИ 2026 повторяет суммы без календаря.","apply":"Дополнительный отбор не указан."},"E11":{"need":["Поступить в Химико-технологический институт с высокой суммой баллов. Принимают и зачёт 100 баллов за олимпиаду. Одного диплома недостаточно, точный порог 2026 года не опубликован в карточке."],"ways":[],"benefit":"10 000 ₽. С первого семестра, по описанию предыдущего приёма ежемесячно.","apply":"Дополнительный отбор не указан."},"E19":{"need":["Поступить без вступительных испытаний очно на федеральный бюджет головного вуза, бакалавриат или специалитет."],"ways":["Победа или призовое место в финале ВсОШ.","Участие в составе официальной сборной РФ в международной олимпиаде по школьному предмету.","Диплом победителя или призёра олимпиады Минобрнауки."],"benefit":"Отдельно 80 000 ₽ за ВсОШ, 50 000 ₽ за перечень. В таблице с учётом государственной стипендии — 85 000 ₽ за ВсОШ и международную сборную, 55 000 ₽ за перечень. Ежемесячно, для ВсОШ указан первый год. Точный срок остальных категорий не раскрыт.","apply":"Конкурс высоких баллов, условия для зачисленных без вступительных испытаний выделены отдельно."},"C14":{"need":["Поступить очно на бюджет с использованием особого права по диплому финала ВсОШ или перечневой олимпиады. Зачисление без экзаменов подходит, зачёт 100 баллов нужно уточнить."],"ways":[],"benefit":"На десяти направлениях победителю положено 100 000 ₽, призёру 50 000 ₽. Периодичность не указана. На других направлениях повышают академическую стипендию.","apply":""},"C15":{"need":["Использовать особое право при поступлении по диплому победителя или призёра финала ВсОШ либо перечневой олимпиады. Уточните доступность языкового курса на платном месте."],"ways":[],"benefit":"100% стоимости языкового курса. Один год.","apply":""},"C16":{"need":["Стать призёром международной олимпиады вуза для иностранцев и поступить платно по профилю олимпиады. Диплом сезона 2025–2026 действует два года."],"ways":[],"benefit":"Призёрам — скидка 50% на весь срок. Победители могут отдельно претендовать на бесплатное обучение по квоте.","apply":"Конкурс олимпиады 01.10.2025–28.02.2026."},"C34":{"need":["Поступить на платное место с профильным дипломом за 10–11 класс. Для части конкурсов требуется не менее 75 по профильному предмету.","Согласовать скидку до подписания договора. Списки профилей «Миссии» различаются по сезонам."],"ways":[],"benefit":"Скидка от 5% до 100% в зависимости от конкурса, предмета и места. Уровни вуза отличаются от уровней перечневых олимпиад.","apply":"Согласовать с приёмной комиссией до подписания договора. Для зимы 2026/27 указано решение учёного совета."},"O16":{"need":["Указать право на поступление без экзаменов по профилю школы технологий или дизайна ЦУ и заключить договор до 10 августа. Число мест ограничено."],"ways":["Победа или призовое место в финале ВсОШ за 9–11 класс по подходящему предмету.","Участие в международной сборной."],"benefit":"15 000 ₽. Ежемесячно сентябрь — февраль, затем по семестрам до 4 лет.","apply":"На странице без конкурса для этих категорий в 1 семестре. Указать право, договор до 10 августа. Лимит до 100 на первом курсе, до 60 далее, может быть меньше."},"O17":{"need":["Поступить очно на бакалавриат школы технологий или дизайна ЦУ и заключить договор до 10 августа. Есть ограничения на учёбу в двух вузах."],"ways":["Без конкурса — поступление без экзаменов по диплому победителя или призёра финала ВсОШ либо как участник международной сборной.","Через конкурс — приём без экзаменов по перечневой олимпиаде I–III уровня. Диплом даёт 60 конкурсных баллов.","Без конкурса по баллам — сумма от 280 и не меньше 85 за профильную математику или творческое испытание."],"benefit":"15 000 ₽. Ежемесячно сентябрь — февраль, далее до 4-го семестра.","apply":"Подайте заявление и проверьте условия договора. Предусмотрено 100 стипендий."},"E23":{"need":["Учиться очно на бюджете и иметь диплом победителя или призёра за один из двух сезонов, 2024–2025 или 2025–2026. Каждый семестр нужны минимум три подтверждения достижений."],"ways":["Региональный или заключительный этап ВсОШ по любому предмету.","Олимпиада из перечня Минобрнауки.","Предметная олимпиада ЧувГУ или одна из трёх указанных отраслевых олимпиад."],"benefit":"12 000 ₽ во 2-м семестре, 5 600 ₽ во всех следующих. Приоритет в общежитии и бесплатная санаторная путёвка с питанием. Ежемесячно со 2-го семестра, далее до конца обучения при выполнении условий.","apply":"Подтверждать результаты в вузе, не менее 3 документов за каждый предшествующий семестр."},"E24":{"need":["Учиться очно на бюджете и победить или стать призёром «Электроники 4.0», «IT-Ринга», «Битвы лицеев» или «ИнженериУМа» в 2024–2025 или 2025–2026 учебном году.","Предоставлять не менее трёх подтверждений достижений за предыдущий семестр."],"ways":[],"benefit":"5 600 ₽, первоочередное заселение и бесплатная путёвка с питанием. Ежемесячно со 2-го и во всех последующих семестрах.","apply":"Не менее трёх документов о достижениях за предыдущий семестр."},"E25":{"need":["Поступить очно на бюджет с дипломом за 2024–2025 или 2025–2026 учебный год."],"ways":["ВсОШ с регионального этапа или перечневая олимпиада.","Предметная олимпиада ЧувГУ, одна из трёх отраслевых олимпиад или один из четырёх творческих конкурсов вуза."],"benefit":"До 30 000 ₽ суммарно по двум программам Центра дополнительного образования. В течение бакалавриата или специалитета.","apply":"Порядок возмещения не раскрыт."},"O21":{"need":["Поступить на программу ИКТИБ из списка ниже. Подходят бюджетные и платные места, граждане РФ и иностранцы."],"ways":["Победить или стать призёром финала ВсОШ по математике, информатике или физике.","Именно победить в олимпиаде из перечня Минобрнауки.","Отдельная выплата — по 100 000 ₽ за каждый учтённый при поступлении ЕГЭ на 100 баллов по математике, информатике или физике."],"benefit":"500 000 ₽ победителю ВсОШ, 300 000 ₽ призёру, 200 000 ₽ победителю перечневой. Разово на 1 курсе.","apply":"Объявление института, отдельные квоты не приведены.","listText":"ИКТИБ. Группа 09.03.00 — прикладной ИИ и инженерия данных, программная инженерия систем ИИ, системное и прикладное ПО. 10.03.01 — ИИ для кибербезопасности, компьютерная безопасность"},"O33":{"need":["Поступить на очное бюджетное место бакалавриата или специалитета без экзаменов по диплому победителя или призёра олимпиады школьников."],"ways":[],"benefit":"Коэффициент устанавливает стипендиальная комиссия. До первой промежуточной аттестации.","apply":"По зачислению."},"M01":{"need":["Поступить на первый курс базового высшего образования с 1 сентября 2026 года и получить реальные 100 баллов ЕГЭ хотя бы по одному предмету из списка ниже.","Если получали аналогичную выплату в 2024 или 2025 году, повторно её не назначат."],"ways":[],"benefit":"Осенью выплатят по 100 000 ₽ за каждый подходящий экзамен. Два стобалльных результата дадут 200 000 ₽, три — 300 000 ₽.","apply":"Без конкурса. Учебное управление составляет списки по федеральной системе, заявление не предусмотрено.","listText":"100 по одному или нескольким предметам из списка. Профильная математика, физика, информатика, химия, биология, русский, иностранный язык, история, обществознание, география"},"M02":{"need":["Впервые поступить в РУДН очно на бюджет. Для граждан РФ и соотечественников. Порог зависит от группы программы."],"ways":["Группы 1 и 3 — от 270 баллов, группа 2 — от 245, группа 4 — от 340. Для этих порогов учитывают индивидуальные достижения.","Для отдельных программ возможно участие с 220 баллами при выполнении предметных минимумов.","Высшая ставка — за 300 баллов только по ЕГЭ, без достижений и внутренних испытаний."],"benefit":"В месяц 10 000 ₽ по бронзовому порогу, 15 000 ₽ по золотому, 20 000 ₽ по бриллиантовому, 25 000 ₽ за 300 по ЕГЭ. Ежемесячно с сентября до окончания обучения при соблюдении условий.","apply":"Списки по зачислению до 10.09, без отдельной заявки."},"M03":{"need":["Впервые поступить в РУДН очно на бюджет и набрать 300 баллов только по ЕГЭ, без достижений и внутренних испытаний. Для граждан РФ и соотечественников."],"ways":[],"benefit":"300 000 ₽ сверх стипендии высшего уровня. За первый курс, разбивка платежей не указана.","apply":"По данным зачисления, без отдельного конкурса."},"M04":{"need":["Поступить очно на бюджет в московский кампус МИФИ."],"ways":["Набрать не менее 285 баллов по ЕГЭ.","Войти в двадцатку лучших выпускников Предуниверситария с результатом от 280 с учётом олимпиад. Для них ставка 10 000 ₽ в месяц."],"benefit":"285–294 балла дают 6 000 ₽, 295–299 дают 10 000 ₽, 300 дают 20 000 ₽ ежемесячно. С сентября 2026 по январь 2027 включительно.","apply":"Тариф по результату, для Предуниверситария свой рейтинг."},"M07":{"need":["Поступить на бакалавриат или специалитет и получить на ЕГЭ 2026 года реальные 100 баллов хотя бы по одному предмету."],"ways":[],"benefit":"100 000 ₽ за первый семестр. Умножение суммы на число экзаменов не подтверждено.","apply":"По результату, отдельный конкурс на странице не указан."},"P03":{"need":["Учиться очно на федеральном бюджете. Грант II уровня доступен только на программах из приложения 1. Индивидуальные достижения в сумму трёх ЕГЭ не входят."],"ways":["Три ЕГЭ — от 290 баллов для I уровня, от 270 до 289 для II.","На 07.03.03 два ЕГЭ и два творческих экзамена — от 385 для I уровня или 360–384 для II.","На 54.03.01 два ЕГЭ и три творческих экзамена. Для I уровня в разных пунктах указано «от 480» и «более 480». Уточните результат ровно 480."],"benefit":"I — 120 000 ₽, II — 50 000 ₽ до НДФЛ. Разово в первом семестре.","apply":"Список по приказам зачисления без отдельной заявки."},"P05":{"need":["Подать на бюджет и платные места, сохранить согласие на бюджет до зачисления и не пройти на бюджет ни по одному приоритету.","Набрать проходной балл «Петровской волны» по программе из приложения 2. Порог определяет комиссия."],"ways":[],"benefit":"Университет покрывает 100% стоимости по договору.","apply":"Подать на бюджет и платные места, дать согласие на бюджет и сохранить до зачисления на платное. Не пройти на бюджет ни по одному приоритету."},"P06":{"need":["Поступить на первый курс бакалавриата или специалитета. Подтверждён очный бюджет, платникам нужно уточнить условия."],"ways":["Два результата ЕГЭ по 100 баллов.","Один результат ЕГЭ на 100 баллов.","Средний балл от 92."],"benefit":"30 000 ₽ за два стобалльных результата, 15 000 ₽ за один, 10 000 ₽ за средний балл от 92. Ежемесячно с 1 сентября до окончания первой промежуточной аттестации.","apply":"По приказу ректора."},"P07":{"need":["Стать первокурсником на очном федеральном бюджете и набрать не меньше 280 баллов по трём общеобразовательным предметам."],"ways":[],"benefit":"10 000 ₽ за 280–285 баллов, 13 000 ₽ за 286–290, 15 000 ₽ за 291–295 и 296–300. С 01.09.2026, продолжительность в приказе не названа.","apply":"Установлена приказом."},"P08":{"need":["Поступить на очную программу бакалавриата из списка и пройти конкурс университета.","Набрать от 240 баллов за три ЕГЭ или централизованное тестирование Беларуси с учётом индивидуальных достижений."],"ways":[],"benefit":"Университет оплачивает 100% стоимости места по условиям договора.","apply":"Конкурс. Заявление 20.06–18.07 до 17:00 МСК, список 21.07, согласие в течение двух рабочих дней до 17:00."},"P09":{"need":["После школы поступить на платный бакалавриат с конкурсным результатом ЕГЭ от 180 баллов."],"ways":[],"benefit":"Скидка — 15%. Один семестр.","apply":""},"P10":{"need":["После школы поступить платно на экономику или юриспруденцию в Барнауле с конкурсным результатом ЕГЭ от 180 баллов."],"ways":[],"benefit":"Скидка — 15%. Экономика 4 800 ₽, юриспруденция 5 700 ₽ очно-заочно или 5 250 ₽ заочно. Один семестр.","apply":"По категории выпускника школы."},"P11":{"need":["Поступить на первый курс очно на бюджет. Проверьте порог своего факультета."],"ways":["Достичь порога по сумме баллов без индивидуальных достижений.","Набрать от 95 по математике, химии или информатике либо от 90 по физике."],"benefit":"По сумме до 48 000 ₽. По предмету 15 000 ₽ за математику, химию или физику, 10 000 ₽ за информатику. Разово с одной из стипендий.","apply":"По результатам зачисления."},"X01":{"need":["Поступить в 2026 году на подходящую программу ИКТИБ и использовать при зачислении ЕГЭ на 100 баллов по математике, информатике или физике. Подходят и бюджет, и платное обучение."],"ways":[],"benefit":"100 000 ₽ за каждый учтённый профильный результат. Разово на первом курсе.","apply":"Уточнить в приёмной комиссии."},"X02":{"need":["Поступить в УГМУ в 2026 году и получить 100 баллов ЕГЭ хотя бы по одному подходящему предмету."],"ways":[],"benefit":"20 000 ₽ за каждый результат 100. Однократно при зачислении.","apply":"Уточнить в приёмной комиссии."},"X03":{"need":["Стать первокурсником УГМУ в 2026 году и получать государственную академическую стипендию. Назначают только наибольшую надбавку."],"ways":["Один или несколько ЕГЭ по 100 баллов.","Сумма ЕГЭ от 270 баллов."],"benefit":"20 000 ₽ стобалльникам, 10 000 ₽ при сумме от 270. Первый семестр с продлением, график уточнить.","apply":"Выбирается одно наибольшее основание."},"X04":{"need":["Поступить в 2026 году на очный бакалавриат или специалитет. Для платного места подтвердите право на стипендию."],"ways":["Получить 100 баллов по одному из предметов, указанных в правилах приёма.","Набрать от 270 баллов суммарно."],"benefit":"20 000 ₽ в месяц за 100 по предмету. 10 000 ₽ при сумме от 270. Для стобалльников ежемесячно в течение первого года. Срок для порога 270 уточнить.","apply":"Представление декана и приказ ректора для стобалльников."},"X05":{"need":["Поступить очно на федеральный бюджет бакалавриата или специалитета в 2026 году и получить 100 баллов ЕГЭ по одному или двум предметам. Уточните список предметов у вуза."],"ways":[],"benefit":"Один предмет 20 000 ₽/мес., два — 40 000 ₽/мес. Пять месяцев на первом курсе.","apply":"Уточнить в приёмной комиссии."},"X06":{"need":["Поступить очно на федеральный бюджет с дипломом победителя или призёра олимпиады школьников. Список олимпиад и способ использования диплома для этой ставки нужно уточнить."],"ways":[],"benefit":"20 000 ₽ в месяц, 100 000 ₽ за семестр. С сентября 2026 по январь 2027.","apply":"Для зачисленных. В релизе свыше 200 получателей всех категорий."},"X07":{"need":["Поступить в 2026 году очно на бюджет бакалавриата или специалитета с результатом ЕГЭ 100 баллов по одному из вступительных предметов."],"ways":[],"benefit":"10 000 ₽ в месяц. Назначение на один год.","apply":"Представление начальника приёмной комиссии и проректора."},"X10":{"need":["Поступить платно в МИЭФ на международную программу по экономике и финансам.","Умножьте балл по математике на три, по иностранному языку на два и прибавьте русский. Нужно не меньше 495. Олимпиадные 100 обычно не учитывают."],"ways":[],"benefit":"Скидка на первый год от цены 1 170 000 ₽. От 495 взвешенных баллов — 10%, от 510 — 15%, от 525 — 25%.","apply":"Уточнить в приёмной комиссии."},"X11":{"need":["Поступить на платную очную программу из таблицы ВШЭ и набрать нужную сумму баллов без индивидуальных достижений. Ниже указаны пороги по программам в порядке скидок 10%, 15% и 25%."],"ways":[],"benefit":"Скидка — 10%, 15% или 25%. Первый год.","apply":"Заявление лично или через форму обратной связи после зачисления, 20.08–01.09.2026.","listText":"Без ИД. Для ПМИ пороги 270, 280, 290. Для прикладного анализа данных и ИИ, компьютерных технологий, программирования игр 260, 270, 280. Для физики 240, 245, 255. Для аналитики в экономике и управления бизнесом 240, 250, 260."},"X12":{"need":["Пройти конкурс грантов на первый год платного бакалавриата. Минимальный результат зависит от программы."],"ways":["Экономика, менеджмент, бизнес-информатика, реклама — от 250.","Медиакоммуникации — от 260.","Дизайн — от 290, включая 100 за творческое испытание."],"benefit":"Грант полностью покрывает стоимость первого года.","apply":"При 100% применяются правила конкурса грантов института. Уточнить договор до зачисления."},"X13":{"need":["Поступить на платный бакалавриат. Минимальный результат зависит от программы."],"ways":["Экономика, менеджмент, бизнес-информатика, реклама — от 240.","Медиакоммуникации — от 250.","Дизайн — от 280, включая не меньше 95 за творческое испытание."],"benefit":"Скидка — 5%. Первый год.","apply":"Согласовать скидку при оформлении платного договора."},"X14":{"need":["Поступить в головной вуз на очное бюджетное место."],"ways":["100 баллов ЕГЭ по обязательному для зачисления предмету, результат которого учли в сумме.","Достичь одного из других порогов, приведённых в таблице СФУ."],"benefit":"24 000 ₽ в месяц с применённым в Красноярске коэффициентом. Первый семестр.","apply":"Списки передаёт офис нового набора. По заявлению — сувениры до 31.12, интернет на I семестр, общежитие на срок очного обучения."},"X15":{"need":["Поступить в головной вуз на очный бюджет по специальности из списка технического конкурса и дать согласие на участие.","Пройти отбор по сумме вступительных баллов и индивидуальных достижений. При равенстве сравнивают предметы в порядке приоритета."],"ways":[],"benefit":"До 100 000 ₽ за весь период. 10 месяцев на первом курсе.","apply":"Конкурс, согласие на участие, ограничения по направлениям и числу стипендиатов."},"C25":{"need":["Поступить в МАИ на первый курс очно на бюджет."],"ways":["Поступить без экзаменов как победитель или призёр ВсОШ либо олимпиады школьников.","Набрать больше 270 баллов с учётом индивидуальных достижений."],"benefit":"12 000 ₽ в месяц. Сентябрь — январь.","apply":"По данным о зачислении."},"U01":{"need":["Впервые поступить на первый курс очно. Условия приведены за 2025 год, на платном месте проверьте договор."],"ways":["Поступить без экзаменов по диплому финала ВсОШ или перечневой олимпиады.","Быть участником официальной международной сборной РФ. Отдельная ставка не найдена."],"benefit":"80 000 ₽ в месяц за ВсОШ, 50 000 ₽ за перечневую олимпиаду. Сверх академической стипендии. Осенний семестр. Продление по решению учёного совета.","apply":""},"U02":{"need":["Впервые поступить на первый курс очно. По правилам 2025 года нужно от 250 баллов в сумме. Для повышенной ставки дополнительно нужен один экзамен выше 95. Пороги на новый набор необходимо проверить."],"ways":[],"benefit":"10 000 ₽ в месяц от 250 баллов. Если при этом один экзамен выше 95 баллов — 15 000 ₽. Осенний семестр. Продление по решению учёного совета.","apply":""},"U03":{"need":["Поступить на первый курс БашГАУ с результатом от 190 баллов. Размеры указаны за 2025 год."],"ways":[],"benefit":"190–209 баллов — 11 000 ₽ в месяц, от 210 — 16 500 ₽. Ежемесячно, срок не назван.","apply":""},"U04":{"need":["В сообщении БашГАУ за 2025 год указан результат 230 баллов. Для суммы выше 230 уточните право на доплату."],"ways":[],"benefit":"50 000 ₽ однократно. После зачисления.","apply":""},"U05":{"need":["В сообщении БашГАУ за 2025 год указаны два основания."],"ways":["Победа на ВсОШ. Для призёров ставка не указана.","100 баллов по одному ЕГЭ."],"benefit":"100 000 ₽ за один результат. Разово.","apply":""},"U06":{"need":["Набрать от 200 баллов за три ЕГЭ в сумме. Для продления сдать сессию в срок на одни пятёрки."],"ways":[],"benefit":"200–219 — 10 000 ₽ в месяц, 220–239 — 20 000 ₽, от 240 — 30 000 ₽. Первый семестр, возможно продление.","apply":""},"U07":{"need":["Получить 100 баллов ЕГЭ хотя бы по одному предмету."],"ways":[],"benefit":"50 000 ₽ единовременно. Разово.","apply":""},"U08":{"need":["Поступить на бюджет первого курса ВВГУ. Необходимые баллы ЕГЭ и ставку уточните по своему направлению."],"ways":[],"benefit":"22 000–25 000 ₽ в месяц. Первый семестр.","apply":""},"U09":{"need":["Поступить на платный бакалавриат или специалитет ВВГУ. Необходимая сумма ЕГЭ зависит от направления."],"ways":[],"benefit":"3 000, 7 000 или 25 000 ₽. Периодичность на договоре требует уточнения.","apply":""},"U10":{"need":["Поступить на первый курс с результатом 100 по одному ЕГЭ. В 2026 году сертификаты получили десять человек, порядок отбора нужно уточнить."],"ways":[],"benefit":"Сертификат на 100 000 ₽. Первый курс.","apply":""},"U11":{"need":["Уточните условия для своего направления в ГУАП."],"ways":["Победить или стать призёром олимпиады школьников.","Набрать минимум 85 баллов ЕГЭ по предмету первого приоритета."],"benefit":"17 000–20 000 ₽ в месяц. Месячная ставка, срок не указан.","apply":""},"U12":{"need":["Поступить на бюджет первого курса МАИ и проверить требования к году выпуска. Для продления после сессии нужны не менее 75% пятёрок и отсутствие троек."],"ways":["Набрать 280–300 баллов с индивидуальными достижениями.","Поступить без вступительных экзаменов."],"benefit":"Ежемесячная доплата с сентября по январь. За 280–289 баллов — 8 000 ₽, за 290–300 — 18 000 ₽, за поступление без экзаменов — 28 000 ₽.","apply":"Назначают автоматически."},"U13":{"need":["Окончить школу и поступить в МАИ в 2026 году. Сверьте своё направление и основание с вузом."],"ways":["Набрать 280–300 баллов без индивидуальных достижений.","Поступить без вступительных экзаменов."],"benefit":"100 000 ₽ после зачисления. Разово.","apply":""},"N101":{"need":["Поступить на первый курс. Для варианта по баллам считают только три ЕГЭ без индивидуальных достижений и внутренних экзаменов."],"ways":["Техническая программа — от 245 баллов. Для выпускников судостроительных инженерных классов школ-партнёров есть ставка за 210–244.","Гуманитарная программа — от 270 баллов.","Зачисление без экзаменов по диплому победителя или призёра олимпиады."],"benefit":"От 5 000 до 12 000 ₽ в месяц с сентября по январь. Базовые 3 000 ₽ уже входят в сумму, ставки за диплом и ЕГЭ не складываются.","apply":""},"N102":{"need":["Поступить на федеральный бюджет с суммой от 250 баллов за три ЕГЭ. Условия за 2025 год. Для продления нужны минимум половина пятёрок и отсутствие долгов и троек."],"ways":[],"benefit":"10 000 ₽ в месяц. Первый курс, продление после первой сессии.","apply":""},"N103":{"need":["Поступить в Тимирязевскую академию с суммой 300 баллов по ЕГЭ."],"ways":[],"benefit":"20 000 ₽ в месяц. Первый курс.","apply":""},"N104":{"need":["Поступить в Тимирязевскую академию. Размер зависит от основания."],"ways":["100 баллов ЕГЭ по профильному предмету.","Зачисление без экзаменов по диплому победителя или призёра перечневой олимпиады.","Целевой приём и один ЕГЭ на 100 баллов. Если предмет непрофильный, уточните право на выплату."],"benefit":"30 000 ₽ за 100 баллов по профильному ЕГЭ. 50 000 ₽ за зачисление по диплому олимпиады. 100 000 ₽ при целевом приёме и 100 баллах за ЕГЭ. Однократно при поступлении.","apply":""},"N201":{"need":["Поступить в КФУ с результатом 100 баллов хотя бы по одному общеобразовательному предмету ЕГЭ. Условия за 2025 год, назначение новому набору нужно подтвердить."],"ways":[],"benefit":"Один, два или три стобалльных результата ЕГЭ — 100 000, 200 000 или 300 000 ₽ соответственно. Разово на первом курсе.","apply":""},"N202":{"need":["Поступить в Казанский ГАУ и набрать минимум 230 баллов в сумме за три ЕГЭ."],"ways":[],"benefit":"230–249 баллов — 7 000 ₽ в месяц, от 250 — 10 000 ₽. Первый семестр.","apply":""},"N203":{"need":["Поступить в Казанский ГАУ с результатом 100 баллов хотя бы по одному ЕГЭ. Уточните в вузе список предметов и категорий поступивших, которым положена выплата."],"ways":[],"benefit":"100 000, 200 000 или 300 000 ₽ за один, два или три стобалльных ЕГЭ. Разово при зачислении.","apply":""},"N204":{"need":["Поступить на федеральный бюджет. По условиям 2025 года для продления нужны минимум 280 баллов при поступлении и первая сессия на одни пятёрки."],"ways":["Набрать не меньше 260 баллов за ЕГЭ или вступительные испытания с учётом достижений.","Поступить без вступительных испытаний."],"benefit":"От 260 баллов — 10 000 ₽, от 280 — 15 000 ₽, от 300 или при зачислении без экзаменов — 30 000 ₽. Первый семестр, возможен второй.","apply":""},"N205":{"need":["Поступить на бакалавриат или специалитет ЮРГПУ с суммой от 201 балла ЕГЭ без индивидуальных достижений. Приказ предусматривает выплату только до января 2027 года."],"ways":[],"benefit":"За 201–219 баллов — 7 000 ₽ в месяц, 220–249 — 10 000 ₽, от 250 — 15 000 ₽. С 01.09.2026 по 31.01.2027, пять месяцев.","apply":""},"N206":{"need":["Поступить на очное бюджетное место бакалавриата или специалитета."],"ways":["Использовать особое право по олимпиаде — ставка 25 000 ₽.","Пройти порог своего подразделения — от 250, 265 или 285 конкурсных баллов. Если в сумму входит ЕГЭ на 100, ставка выше."],"benefit":"В месяц 25 000 ₽ при использовании олимпиадного права, 20 000 ₽ при достижении порога и наличии учтённого ЕГЭ на 100 баллов, 15 000 ₽ при достижении порога без такого результата. Первый семестр.","apply":""},"N207":{"need":["Поступить на первый курс МарГУ."],"ways":["Получить 100 баллов по ЕГЭ.","Получить средний балл выше 70. Точную шкалу нужно уточнить."],"benefit":"За 100 баллов ЕГЭ — 100 000 ₽. При среднем балле выше 70 — до 100 000 ₽ равными частями в первые пять месяцев. Первый курс, за средний балл пять месяцев.","apply":""}}
+const ratesById=new Map()
+for(const x of d.vos)if(x.code){
+ if(!ratesById.has(x.code))ratesById.set(x.code,[])
+ ratesById.get(x.code).push(x)
+}
+const basisLabel=b=>({'Сборная':'Представляемый регион','Учёба':'Регион обучения','Учёба и регистрация':'Регион обучения и регистрация','Школа и сборная':'Школа и представляемый регион','Учёба и сборная':'Регион обучения и выступления','Уточнить':'Уточните связь с регионом'}[b]||b)
+const summaryFor=r=>guides[r.id]||{benefit:r.amount,need:[r.award],apply:r.details[5],ways:[]}
+function requirementsText(r){
+ const a=summaryFor(r)
+ return a.short||[...a.need,...(a.ways.length?[(a.intro||'Достаточно одного варианта')+' — '+a.ways.join(' / ')]:[]),a.extra].filter(Boolean).join(' ')
+}
+function listItems(l,style=''){
+ return l?.length?'<ul class="points '+style+'">'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''
+}
+function rateTable(r){
+ const rows=ratesById.get(r.id)
+ if(!rows||guides[r.id])return ''
+ return '<div class="rateTable">'+rows.map(x=>'<div><span>'+esc(x.phase)+(x.ix<7?' этап':'')+' · '+esc(x.result.toLowerCase())+'</span><b>'+(x.rate==null?'Уточните сумму':num(x.rate)+(x.payGroup==='Регулярные выплаты'?' / мес.':''))+'</b></div>').join('')+'</div>'
+}
+function clarity(r){
+ const a=summaryFor(r),table=rateTable(r)
+ const conditional=ratesById.get(r.id)?.some(x=>x.status==='Конкурс')
+ const benefit=table?(r.id==='D70A'?'Норматив субсидии. Это сумма финансирования, размер выплаты школьнику не установлен.':r.id==='D29B'?'Приз указанной стоимости. Выдача деньгами не подтверждена.':conditional?'Конкурсный отбор. Диплом позволяет участвовать, но не гарантирует выплату.':'Сумма за один результат'):(a.benefit||r.amount)
+ const side=r.bucket==='Деньги'&&r.total!=null?
+   '<div class="grand"><span>'+(r.id==='E15'?'Оценка за 10 месяцев':r.partial?'Сумма известна частично':r.approx?'Оценка за весь срок':'За весь срок')+'</span><b>'+(r.approx?'≈ ':'')+num(r.total)+'</b></div>':''
+ const extra=a.extra?'<p class="plainHint">'+esc(a.extra)+'</p>':''
+ const linked=a.related?.map(id=>openbtn(id,get(id).title)).join(' ')||''
+ const period=r.id!=='E15'&&r.term&&!norm(benefit).includes(norm(r.term))?'<p class="termLine">'+esc(r.term)+'</p>':''
+ const more=r.calc&&r.calc!==benefit&&r.calc!==r.term?'<details class="math"><summary>Как рассчитана сумма</summary><p>'+esc(publicTerms(r.calc))+'</p></details>':''
+ const need=a.need.filter(Boolean).map(t=>publicTerms(t))
+ const apply=a.apply&&a.apply!==r.award&&!['Нет','Не требуется','Не применяется'].includes(a.apply)?'<h3>Как получить</h3><p>'+esc(publicTerms(a.apply))+'</p>':''
+ const warning=r.id==='O46'?'<p class="plainHint">'+esc(a.later)+'</p>':''
+ return '<section class="benefit"><h3>Что дают</h3><strong>'+esc(benefit)+'</strong>'+table+period+side+more+'</section>'+
+  (need.length?'<h3>'+(table?'Кому доступно':a.ways.length?'Общие условия':'Что нужно для получения')+'</h3>'+listItems(need):'')+
+  (a.ways.length?'<h3>'+esc(a.intro||'Достаточно одного варианта')+'</h3>'+listItems(a.ways,'choices'):'')+(a.listText?'<p class="plainHint">'+esc(a.listText)+'</p>':'')+extra+linked+
+  (a.later&&r.id!=='O46'?'<h3>'+(r.id==='E15'?'Со второго курса':'Как сохранить выплату')+'</h3><p>'+esc(a.later)+'</p>':'')+apply+warning
+}
+function moreFacts(r){
+ const x=r.details
+ const rows=[
+ ['Гражданство',r.cit],['За что дают',r.id==='E15'?'На первом курсе подходит любой вариант из списка выше. На старших курсах есть дополнительные требования. См. п. 6 правил.':r.award],
+ ['Период',r.term],['Класс и сроки',x[0]],['Нужно ли поступать без экзаменов',r.id==='E15'?'Нет. Право на олимпиадную льготу можно было не использовать.':x[1]],
+ ['ЕГЭ и подтверждение',r.id==='E15'?'100 баллов по одному учитываемому предмету — самостоятельное основание. При использовании олимпиадного права проверьте условия его подтверждения.':x[2]],
+ ['Бюджет или платное обучение',x[3]],['Программы и факультеты',x[4]],['Подача документов',x[5]],['Как сохранить выплату',x[6]],['Можно ли совмещать',x[7]],['Финансирование',x[8]],['Суммы по условиям программы',r.amount],['Что проверить',r.note]
+ ]
+ return '<details class="facts"><summary>Все условия и ограничения</summary>'+pairs(rows)+'</details>'
 }
 function card(id){
- let r=adjust(get(id)),el=$('#dialog')
- el.innerHTML='<div class="dhead"><h2 id="dialogtitle">'+esc(r.u)+'</h2><button data-act="close" aria-label="Закрыть">'+ico('M4 4l12 12M4 16 16 4')+'</button></div><div class="content"><h2>'+esc(r.title)+'</h2><div class="tags">'+[r.id,r.cat,r.subtype,r.scope,r.year].map(v=>tag(v)).join('')+'</div><div class="hero"><p><b>'+esc(r.amount)+'</b></p>'+(r.bucket==='Деньги'?'<p>'+(r.total!=null?(r.approx?'Оценка · ':r.partial?'Известная часть · ':'За срок · ')+'<b>'+num(r.total)+'</b>':'Итог не определён')+'</p>':'')+'<p>'+esc(r.calc)+'</p></div>'+pairs([['Гражданство',r.cit],['Основание',r.award],['Период',r.term],...r.details.map((v,i)=>[fields[i],v]),['Что проверить',r.note]])+examples(r)+links(r.urls)+(r.parts?'<div class="links">'+r.parts.map(p=>openbtn(p,p+' · '+get(p).title)).join('')+'</div>':'')+'<div class="bar">'+btn(r.id)+(r.region?'<a href="#vos/'+r.region+'">Посмотреть регион</a>':'')+'</div></div>'
+ const r=adjust(get(id)),el=$('#dialog')
+ if(!r)return
+ let sources=r.id==='E15'?'<div class="links">'+link('https://rulaws.ru/goverment/Postanovlenie-Pravitelstva-RF-ot-07.11.2024-N-1508/','Правила, пункты 2–6')+link(r.urls[0],'Изменения 2026 года')+link(r.urls[1],'ДВФУ')+link(r.urls[2],'Материалы вуза')+'</div>':links(r.urls)
+ el.innerHTML='<div class="dhead"><strong>'+esc(r.u)+'</strong>'+shareBtn(r.id)+'<button data-act="close" aria-label="Закрыть" autofocus>'+ico('M4 4l12 12M4 16 16 4')+'</button></div><div class="content"><h2 id="dialogtitle">'+esc(r.title)+'</h2><div class="tags">'+uniq([r.cat,r.subtype,r.scope,r.year]).map(v=>tag(v)).join('')+'</div>'+clarity(r)+examples(r)+moreFacts(r)+'<h3>Источники</h3>'+sources+(r.parts?'<div class="links">'+r.parts.map(p=>openbtn(p,get(p).title)).join('')+'</div>':'')+'<div class="bar">'+btn(r.id)+(r.region?'<a href="#vos/'+r.region+'">Посмотреть регион</a>':'')+'<span class="muted">Код программы · '+esc(r.id)+'</span></div></div>'
  if(!r.parts&&d.compat.some(v=>v.parts.includes(id))){
-  $('#dialog .content').insertAdjacentHTML('beforeend','<h3>Правила совмещения</h3><div class="links"><button class="plain" data-related="'+id+'">Открыть правила для '+esc(id)+'</button><button class="plain" data-pick="'+id+'/">Выбрать вторую программу</button></div>')
+  $('#dialog .content').insertAdjacentHTML('beforeend','<h3>Правила совмещения</h3><div class="links"><button class="plain" data-related="'+esc(id)+'">Показать условия совмещения</button><button class="plain" data-pick="'+esc(id)+'/">Выбрать вторую программу</button></div>')
  }
- if(!el.open)el.showModal();el.scrollTop=0
+ if(!el.open)el.showModal()
+ el.scrollTop=0
 }
+$('#dialog').addEventListener('close',()=>{
+ if(location.hash.startsWith('#program/'))history.replaceState(null,'','#'+tab)
+})
+
+// Share only explicitly chosen public views. Do not copy the personal questionnaire.
+const shareFields={
+ total:'scope cat cit origin stage excludeVos',catalog:'scope cat cit bucket origin stage',
+ vos:'area phase result kind level status town',calc:'u cat cit term priceOnly',sources:'ds'
+}
+const shareKeys=()=>['q','sort','asc','pg','mode',...(shareFields[tab]||'').split(' ')]
+let ownSelection=null
+function shareBtn(id=''){
+ const label=id?'Скопировать ссылку на программу':tab==='compare'?'Скопировать ссылку на сравнение':'Скопировать ссылку с фильтрами'
+ return '<button class="shareView" title="'+label+'" aria-label="'+label+'" data-share="'+esc(id)+'">'+ico('M7.5 12.5l5-5M8 5l2-2a5 5 0 0 1 7 7l-2 2M12 15l-2 2a5 5 0 0 1-7-7l2-2')+'<span>Поделиться</span></button>'
+}
+function publicLink(id){
+ let q=new URLSearchParams(),url=new URL(location.href)
+ url.search=''
+ if(id){url.hash='program/'+encodeURIComponent(id)+'?mode='+mode;return url.href}
+ if(tab==='compare'){
+  q.set('ids',[...selected].join(','))
+  q.set('mode',mode)
+ }else{
+  const fallback=defaults()
+  for(const key of shareKeys()){
+   const value=s[key]
+   if(key==='mode'||(value!=null&&value!==''&&value!==fallback[key]&&!(value===false&&key!=='asc')))q.set(key,String(value))
+  }
+ }
+ url.hash=tab+'?'+q
+ return url.href
+}
+function restoreShare(q){
+ if(!q||(!Object.hasOwn(shareFields,tab)&&tab!=='compare'))return
+ if(/^[012]$/.test(q.get('mode')))mode=Number(q.get('mode'))
+ if(tab==='compare'){
+  if(!ownSelection)ownSelection=selected
+  selected=new Set((q.get('ids')||'').split(',').map(id=>get(id)?.id).filter(Boolean))
+  return
+ }
+ s=states[tab]=defaults()
+ for(const key of shareKeys()){
+  if(!q.has(key))continue
+  let val=q.get(key)
+  if(key==='pg')s.pg=Math.max(1,Math.min(10000,parseInt(val,10)||1))
+  else if(['excludeVos','priceOnly','asc'].includes(key))s[key]=val==='true'
+  else if(key==='mode')continue
+  else if(key==='ds'){if(['checks','monitor','pdfs'].includes(val))s.ds=val}
+  else if(key==='sort'){if(Object.hasOwn(labels,val)&&tab!=='sources')s.sort=val}
+  else if(val)s[key]=val.slice(0,2000)
+ }
+ s.pg=Math.min(s.pg,Math.max(1,Math.ceil(data().length/limit)))
+}
+function restoreMine(){
+ if(!ownSelection)return
+ selected=ownSelection;ownSelection=null
+}
+function shareFeedback(b,url,success){
+ let container=b.closest('.dhead')||b.closest('.bar')
+ container?.querySelector('.shareNote')?.remove()
+ const msg=document.createElement('div')
+ msg.className='shareNote';msg.setAttribute('role','status')
+ if(success){
+  msg.textContent='Ссылка скопирована'
+  setTimeout(()=>msg.remove(),2200)
+ }else{
+  const field=document.createElement('input')
+  field.readOnly=true;field.value=url;field.setAttribute('aria-label','Ссылка для копирования')
+  const close=document.createElement('button')
+  close.textContent='Готово';close.onclick=()=>msg.remove()
+  msg.append(field,close)
+ }
+ container?.append(msg)
+ if(!success){msg.firstChild.focus();msg.firstChild.select()}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-share]')
+ if(!b)return
+ const url=publicLink(b.dataset.share)
+ try{await navigator.clipboard.writeText(url);shareFeedback(b,url,true)}
+ catch{shareFeedback(b,url,false)}
+})
+function syncSharedAddress(){
+ if(location.hash.startsWith('#'+tab+'?')&&tab!=='match'&&tab!=='pairs'){
+  history.replaceState(null,'',tab==='compare'&&!selected.size?'#compare':new URL(publicLink('')).hash)
+ }
+}
+
+// Only in-memory state. Never include these answers in a link, request or browser storage.
+const personal5=(()=>{
+ const schools=cash.filter(r=>r.scope==='Вуз'), names=uniq(schools.map(r=>r.u)), regions=Object.values(d.areas).sort(sortRu)
+ const aliases={'физтех':'МФТИ','вышка':'НИУ ВШЭ','вшэ':'НИУ ВШЭ','цу':'Центральный университет','мифи':'НИЯУ МИФИ','мисис':'НИТУ МИСИС','спбпу':'СПбПУ Петра Великого','политех':'СПбПУ Петра Великого','итмо':'ИТМО','лэти':'СПбГЭТУ «ЛЭТИ»'}
+ const cities={'Уфа':2,'Калининград':39,'Владимир':33,'Иркутск':38,'Санкт-Петербург':78,'Краснодар':23,'Москва':77,'Долгопрудный':50,'Новосибирск':54,'Рязань':62,'Саратов':64,'Ставрополь':26,'Красноярск':24,'Томск':70,'Тюмень':72,'Екатеринбург':66,'Ульяновск':73,'Иннополис':16,'Нижний Новгород':52,'Чебоксары':21,'Таганрог':61,'Ярославль':76,'Кемерово':42,'Владивосток':25,'Тамбов':68,'Казань':16,'Новочеркасск':61,'Йошкар-Ола':12}
+ const areaFor=u=>d.areas[cities[schools.find(r=>r.u===u)?.city]||({'ДВФУ':25,'ДВГУПС':27,'СВФУ':14})[u]]||''
+ const unis=uniq([...names,'ДВФУ','ДВГУПС','СВФУ'])
+ const university=q=>{const key=norm(q);return aliases[key]||unis.find(n=>norm(n)===key)||unis.find(n=>norm(n).startsWith(key+' '))||q.trim()}
+ const phases={municipal:'ВсОШ · муниципальный',region:'ВсОШ · региональный',final:'ВсОШ · заключительный',list:'Перечневая олимпиада',world:'Международная олимпиада'}
+ const phaseMap={municipal:'Муниципальный',region:'Региональный',final:'Заключительный',world:'Международная олимпиада'}
+ const results=k=>k==='world'?['Золото','Серебро','Бронза','Участник сборной']:['Победитель','Призёр',...(k==='final'?['Участник без диплома']:[])]
+ const getTag=(k,res)=>({final:['ВП','ВЗ','УЧ'],region:['РЕГ','РЕГП'],list:['РП','РЗ'],world:['М','М','М','М']})[k]?.[results(k).indexOf(res)]
+ const arr=s=>new Set(s.split(' '))
+ const budget=arr('E26 O09 W11 C27 C08 C17 C18 C19 C01 C02 C21 W23 O30 O22 W06 O24 W01 W02 E07 E08 E30 E22 E19 C14 E23 E24 O33 M02 M03 M04 P03 P07 P11 X05 X06 X07 X15 C25 U08 U12 N102 N204 N206')
+ const contract=arr('C07 O16 O17 U09')
+ // Tests on three real exams only. No credit for diploma-to-score equivalence.
+ const threshold={C18:240,C19:260,E38:230,O17:280,M02:220,M03:300,M04:285,P03:270,P06:276,P07:280,G02:240,X03:270,X04:270,C25:271,U02:250,U03:190,U04:230,U06:200,U12:280,U13:280,N101:210,N102:250,N103:300,N202:230,N204:260,N205:201,N206:250,N207:211,O11:280,O12:280,W02:270}
+ const hundreds=arr('W12 E15 W11 C09 E20 M01 M07 P06 G01 G05 G06 X01 X02 X03 X04 X05 X07 X09 X14 G16 G18 G19 G20 U05 U07 U10 N104 N201 N203 N207')
+ const varies=arr('E11 P11 G07 X15 U08 U09 U11')
+ const diplomaRoutes=arr('W23 U01 U11 N101 O46')
+ const viaAdmission=arr('C07 C19 E03 U12 U13 N204 N206')
+ const viaPoints=arr('E11 W08 N206')
+ const afterFirst=arr('F03 F06 F14 F17 F20')
+ const onlyUndergrad=arr('W02 E23 E24 D73B')
+ const regional={G01:62,G02:55,G04:50,G05:16,G06:5,G07:67,X09:52,G15:2,G16:2,G18:34,G19:34,G20:11,G21:5,W12:34,E38:24,W04:78,E15:0}
+ const east=new Set(d.vos.filter(v=>v.code==='E15').map(v=>v.area))
+ const byId=new Map(cash.map(r=>[r.id,r]))
+ let state={},shown=12,submitted=false
+ function options(values,cur,empty='Не указано'){
+  const items=Array.isArray(values)?values.map(v=>[v,v]):Object.entries(values)
+  return (empty?'<option value="">'+esc(empty)+'</option>':'')+items.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>').join('')
+ }
+ function controls(){
+  const field=(k,t,items,empty)=>'<label>'+t+'<select id="mp-'+k+'">'+options(items,state[k],empty)+'</select></label>'
+  const p=state.phase
+  $('#tools').innerHTML='<form class="box mpForm" id="mp-form" autocomplete="off">'+
+    '<div class="mpGrid">'+field('school','Регион школы',regions)+
+    '<label>Вуз<input id="mp-u" type="search" list="mp-unis" maxlength="160" placeholder="Все вузы · например, МФТИ" value="'+esc(state.u)+'"><datalist id="mp-unis">'+options(unis,null,'')+'</datalist></label>'+
+    field('campus','Регион вуза',regions,'Любой регион')+field('pay','Обучение',{budget:'Бюджет',paid:'Платное'},'Любое')+
+    field('phase','Олимпиада и этап',phases,'Не учитывать')+
+    '<label>Результат<select id="mp-medal"'+(!p?' disabled':'')+'>'+options(p?results(p):[],state.medal,p?'Выберите результат':'Выберите олимпиаду')+'</select></label>'+
+    '<label>Сумма за 3 ЕГЭ<input id="mp-sum" type="number" inputmode="numeric" min="0" max="300" step="1" placeholder="Без доп. баллов" value="'+esc(state.sum)+'"></label>'+
+    field('n','ЕГЭ на 100 баллов',{0:'Ни одного',1:'Один',2:'Два',3:'Три',4:'Четыре и более'},'Не указано')+
+    '</div><details class="mpMore"'+(state.team||state.home||state.cit||state.student||state.route||state.exams||state.high?' open':'')+'><summary>Уточнить гражданство, регионы, результаты и курс</summary><div class="mpGrid">'+
+    field('cit','Гражданство',{ru:'Россия',foreign:'Другая страна'})+field('team','Какой регион представляли',regions)+field('home','Регион регистрации',regions)+
+    field('route','Как используете диплом',{admit:'Поступаю без экзаменов',points:'Зачту как 100 баллов',none:'Не использую'},'Пока не знаю')+
+    field('exams','Стобалльные ЕГЭ',{three:'Только среди трёх указанных'},'Среди всех сданных ЕГЭ')+
+    field('high','ЕГЭ с результатом 95–99',{two:'Два или больше',less:'Меньше двух'})+
+    field('student','Программы для студентов',{yes:'Также искать во время учёбы',only:'Только во время учёбы'},'Школа и поступление')+
+    field('course','Курс в вузе',{first:'1-й курс',second:'2-й курс',older:'3-й курс и старше',masters:'Магистратура'})+
+    '</div></details><div class="mpFooter"><button class="mpGo" type="submit">Подобрать выплаты</button><button type="button" class="plain" id="mp-reset">Сбросить ответы</button></div></form>'
+  const f=$('#mp-form'), el=k=>$('#mp-'+k)
+  const readForm=()=>{for(const t of f.querySelectorAll('input,select'))state[t.id.slice(3)]=t.value}
+  el('phase').onchange=()=>{
+   const k=el('phase').value
+   el('medal').disabled=!k;el('medal').required=!!k
+   el('medal').innerHTML=options(k?results(k):[],null,k?'Выберите результат':'Выберите олимпиаду')
+  }
+  el('medal').required=!!p
+  el('u').onchange=()=>{
+   const u=university(el('u').value),region=areaFor(u)
+   if(region||state.autoCampus===el('campus').value)el('campus').value=region
+   if(region)el('u').value=u
+   state.autoCampus=region;readForm()
+  }
+  el('campus').onchange=()=>{state.autoCampus=''}
+  f.oninput=()=>{submitted=false;readForm();$('#results').innerHTML='';el('n').setCustomValidity('')}
+  f.onchange=e=>{
+   if(e.target===el('course')&&e.target.value&&!el('student').value)el('student').value='yes'
+   if(e.target===el('student')&&!e.target.value)el('course').value=''
+   readForm()
+  }
+  f.onsubmit=e=>{
+   e.preventDefault();readForm()
+   if(state.n!==''&&((state.sum!==''&&+state.sum>297+Math.min(3,+state.n))||(state.exams==='three'&&(+state.n>3||state.sum!==''&&+state.sum<100*+state.n)))){
+    el('n').setCustomValidity('Проверьте число стобалльных ЕГЭ и сумму трёх экзаменов.');el('n').reportValidity();return
+   }
+   submitted=true;shown=12;render()
+   $('#mp-count')?.focus({preventScroll:true})
+   if(innerWidth<800)$('#results').scrollIntoView({block:'start'})
+  }
+  el('reset').onclick=()=>{state={};submitted=false;controls();render();$('#mp-school').focus()}
+ }
+ function searchFor(a){
+  const uni=university(a.u||''),school=a.school,team=a.team,home=a.home,campus=a.campus,k=a.phase,res=a.medal,t=getTag(k,res)
+  const sum=a.sum===''||a.sum==null?null:Number(a.sum), n=Number(a.n)||Math.max(0,(sum||0)-297)
+  const hasExam=n>0||sum!=null||a.high==='two',hasResult=!!k||hasExam,hit=new Map()
+  function eligible(r){
+   if(!r)return false
+   if(a.student==='only'&&r.stage!=='Во время учёбы'&&r.id!=='E15'||!a.student&&r.stage==='Во время учёбы')return false
+   if(r.id==='E15'&&a.course==='masters')return false
+   if(a.cit==='foreign'&&r.cit==='Только граждане РФ'||a.cit==='ru'&&r.cit==='Только для иностранных граждан')return false
+   if(a.pay==='paid'&&budget.has(r.id)||a.pay==='budget'&&contract.has(r.id))return false
+   if(r.scope==='Вуз'&&uni&&r.u!==uni)return false
+   if(r.stage==='Во время учёбы'){
+    if(a.course==='masters'&&onlyUndergrad.has(r.id))return false
+    if(a.course&&a.course!=='masters'&&r.id==='F12')return false
+    if(a.course==='first'&&afterFirst.has(r.id)||a.course==='second'&&r.id==='F20')return false
+    if(a.course&&a.course!=='first'&&r.id==='W02')return false
+   }
+   return true
+  }
+  const institute=r=>r.scope==='Вуз'&&(!uni||r.u===uni)&&(!campus||uni||areaFor(r.u)===campus)
+  function add(r,reason,points,check='',amount=''){
+   if(!eligible(r)||!reason)return
+   const prior=hit.get(r.id)
+   if(prior){
+    if(!prior.reasons.includes(reason))prior.reasons.push(reason)
+    if(points>prior.points)Object.assign(prior,{points,check,amount})
+    return
+   }
+   hit.set(r.id,{r,reasons:[reason],points,check,amount})
+  }
+  if(a.student)for(const r of cash)if(r.stage==='Во время учёбы'&&['Россия','Фонд или компания'].includes(r.scope))add(r,'Для студентов',1,r.award)
+  // Match a specific outcome rather than the largest amount in a grouped program.
+  for(const v of d.vos){
+   if(!v.code||v.phase!==phaseMap[k])continue
+   const r=byId.get(v.code)
+   if(!eligible(r))continue
+   const medalMatch=k==='world'&&(v.result==='Победитель'&&res==='Золото'||v.result==='Призёр'&&['Серебро','Бронза'].includes(res)||v.result==='Участник сборной')
+   if(v.result!==res&&!medalMatch)continue
+   const b=v.basis,area=v.area,loc=[school,team,home],inst=/вуз|Сетевая/i.test(b)
+   let requires=[]
+   if(inst)requires.push(['вуз',campus])
+   if(/Учёба|Школа/.test(b))requires.push(['школа',school])
+   if(b==='Сборная'||b==='Команда города'||b.endsWith('сборная'))requires.push(['команда',team])
+   if(/регистрация/.test(b))requires.push(['регистрация',home])
+   if(requires.some(([,value])=>value&&value!==area))continue
+   const confirmed=requires.filter(([,value])=>value===area).map(([label])=>label)
+   if(v.level!=='Россия'&&!confirmed.length&&!(!inst&&loc.includes(area)))continue
+   const missing=requires.filter(([,value])=>!value).map(([label])=>label)
+   const regionReason=v.level==='Россия'?'Сборная России':(confirmed.length?confirmed.join(' и ')+' · ':'Проверьте связь с регионом · ')+area
+   const rank=(missing.length||!confirmed.length?6:9)+(v.town?-1:0)
+   const pay=v.rate!=null?num(v.rate)+(v.payGroup==='Регулярные выплаты'?' в месяц':v.payGroup==='Разовые выплаты'?' разово':''):''
+   const note=v.note.replace('O11 и O12 назначают вместе, ставка O13 альтернативная.','Ежемесячную и разовую выплаты назначают вместе. Стипендия на общих основаниях их заменяет.')
+   add(r,phases[k]+' · '+res.toLowerCase()+' · '+regionReason,rank,(missing.length?'Уточните связь с регионом ('+missing.join(', ')+'). ':'')+(v.town?v.town+'. ':'')+note,pay)
+  }
+  for(const r of cash){
+   if(!eligible(r))continue
+   const id=r.id,isUni=institute(r)
+   if(r.scope==='Вуз'&&!isUni)continue
+   if(!hasResult&&isUni&&(uni||campus))add(r,uni?'Выбранный вуз':'Вуз в выбранном регионе',3,r.award)
+   if((!hasResult||a.student==='only')&&id==='E15'&&east.has(campus))add(r,'Вуз на Дальнем Востоке',3,a.course&&a.course!=='first'?'Нужны подходящее достижение при поступлении, хорошие или отличные оценки, отсутствие долгов и профильный научный результат.':'Учитывают 100 баллов за подходящий ЕГЭ, особое право по олимпиаде или диплом профильного чемпионата. Есть отбор.')
+   let local=false
+   if(r.scope==='Регион'){
+    const region=d.areas[regional[id]]
+    if(id==='E15')local=east.has(campus)
+    else if(!region)continue
+    else if(['G01','G16','G18','W12'].includes(id))local=campus===region&&(!school||school===region)
+    else if(['G02','X09','E38','W04'].includes(id))local=campus===region
+    else if(['G15','G21'].includes(id))local=(team||school)===region
+    else if(id==='G07')local=[school,campus,home].includes(region)
+    else local=school===region
+   }
+   if(k&&t){
+    const diploma=['ВП','ВЗ','РП','РЗ'].includes(t)
+    const extra=(id==='U05'&&t==='ВП'||['O29','E23'].includes(id)&&t==='РЕГП'||id==='N104'&&k==='list'||id==='C18'&&k==='list'||id==='U01'&&t==='М')
+    const medal=r.tags.includes(t)&&!(t==='М'&&(id==='O03'&&res==='Участник сборной'||id==='O09'&&res!=='Золото'))
+    const potential=diploma&&(diplomaRoutes.has(id)||viaAdmission.has(id)&&a.route==='admit'||viaPoints.has(id)&&a.route==='points')
+    const requiresAdmission=r.flags.includes('Нужно БВИ')||/^Да\b|^Да[,. ]|^Да$/.test(r.details[1])||['U01','N101','N104'].includes(id)
+    if((isUni||local||id==='O46')&&(extra||medal||potential)&&!(requiresAdmission&&['points','none'].includes(a.route))){
+     const check=id==='E15'?'Проверьте особое право по своей программе, очную форму и условия отбора.':id==='O46'?'Проверьте мероприятие в перечне Минпросвещения и запись в государственном ресурсе талантов.':r.award
+     add(r,phases[k]+' · '+res.toLowerCase(),(uni&&isUni?10:local?8:5)-(potential?2:0),check)
+    }
+   }
+   if(!hasExam||!(isUni||local))continue
+   const need100=['O09','G04'].includes(id)?2:hundreds.has(id)?1:0, min=threshold[id]
+   const rank=uni&&isUni?10:local?8:5
+    const examCheck=({
+      E15:'ЕГЭ должен учитываться при поступлении. Нужны очное обучение в вузе ДФО и прохождение отбора.',
+      M01:'МФТИ учитывает реальные баллы из федеральной системы. Проверьте перечень предметов в карточке.',
+      G01:'Нужны школа и вуз в Рязанской области. Подтвердите результат ЕГЭ и факт зачисления.',
+      O11:'Проверьте направление сетевой программы с НЕЙМАРК и ставку за баллы ЕГЭ.',
+      O12:'Уточните в вузе ставку за ЕГЭ для своей сетевой программы с НЕЙМАРК.',
+      G07:'Нужен целевой договор. Порог в объявлениях различается, проверьте его в договоре.',
+      C09:'Нужно 100 баллов по физике именно в год зачисления. Есть конкурс.',
+      U04:'В объявлении указано ровно 230 баллов. Если балл выше, уточните право на доплату.'
+    })[id]||r.details[2]||r.award
+    if(need100&&n>=need100)add(r,need100===2?'Два или больше ЕГЭ на 100 баллов':'Есть ЕГЭ на 100 баллов',rank,examCheck,id==='M01'?num(100000*n)+(n===4?' за четыре предмета':' при зачёте всех указанных предметов'):'')
+    if(min&&sum!=null&&sum>=min)add(r,'Сумма за три ЕГЭ · '+sum,rank-(id==='U04'&&sum!==230?2:0),examCheck,['O11','O12'].includes(id)?'Ставка за ЕГЭ требует уточнения':'')
+   if(varies.has(id)&&(sum!=null||n))add(r,'ЕГЭ · нужно сверить предметы и пороги',2,examCheck)
+   if(id==='G06'&&!n&&a.high==='two')add(r,'Два и более ЕГЭ на 95–99 баллов',8,r.award)
+  }
+  return [...hit.values()].sort((a,b)=>b.points-a.points||sortRu(a.r.u,b.r.u))
+ }
+ function render(){
+  const root=$('#results')
+  if(!submitted){root.innerHTML='';return}
+  const matches=searchFor(state),total=matches.length,uni=university(state.u||'')
+  let note=''
+  if(uni&&state.campus&&areaFor(uni)&&state.campus!==areaFor(uni))note='Регион отличается от адреса основного вуза. Проверьте, действует ли программа в вашем филиале.'
+  else if(uni&&!names.includes(uni))note='Вуз не найден среди организаторов. Проверьте регион вуза для поиска региональных выплат.'
+  else if(!state.phase&&!state.sum&&!+state.n&&!state.student&&!uni&&!state.campus)note='Укажите результат олимпиады, баллы ЕГЭ, вуз или регион вуза. Для программ во время учёбы выберите их в дополнительных параметрах.'
+  else if(!total)note='По этим ответам совпадений пока нет. Попробуйте убрать ограничение по вузу или указать другой результат.'
+  root.innerHTML='<div class="mpCount"><h2 id="mp-count" tabindex="-1" aria-live="polite">Варианты для проверки · '+total+'</h2>'+(total?'<span>Проверьте предмет, профиль и сроки в карточке. Подбор не подтверждает право на выплату.</span>':'')+'</div>'+
+   (note?'<p class="mpNotice">'+esc(note)+'</p>':'')+
+   '<div class="mpList">'+matches.slice(0,shown).map(({r,reasons,points,check,amount})=>{
+    const details=[],guide=typeof guides==='undefined'?null:guides[r.id]
+    const amountText=amount||(r.id==='E15'?'30 000 ₽ в месяц по базовой ставке. ДВФУ указывает 36 000 ₽.':guide?.benefit)||r.amount+(/^Ежемесячно/.test(r.term)&&r.amount.endsWith('₽')?' в месяц':'')
+    const checkText=check===r.award?(guide?.need?.join(' ')||guide?.short||r.award):check||r.award
+    if(state.cit&&r.cit==='Не уточнено')details.push(state.cit==='foreign'&&r.details[3].includes('соотечественники')?'Проверьте статус соотечественника':'Гражданство не уточнено')
+    if(state.pay&&!budget.has(r.id)&&!contract.has(r.id)&&r.stage==='При поступлении')details.push('Проверьте форму оплаты')
+    if(r.flags.includes('Конкурс'))details.push('Конкурс')
+    return '<article class="box mpProgram"><div class="mpHead">'+openbtn(r.id,r.u,'name')+tag(r.cat)+'</div><h3>'+esc(r.title)+'</h3>'+
+     '<div class="mpMoney">'+esc(amountText)+'</div>'+
+     '<p class="mpReason">'+esc(reasons.join(' · '))+'</p>'+
+     '<p>'+esc(checkText)+'</p><div class="mpNotes">'+details.map(t=>tag(t,'caution')).join('')+'</div>'+
+     '<div class="mpActions">'+openbtn(r.id,'Все условия')+btn(r.id)+'</div></article>'
+   }).join('')+'</div>'+(shown<total?'<button id="mp-show" type="button">Показать ещё '+Math.min(12,total-shown)+'</button>':'')
+  if($('#mp-show'))$('#mp-show').onclick=()=>{const last=shown;shown+=12;render();root.querySelectorAll('.mpProgram .name')[last]?.focus()}
+ }
+ return {controls,render,searchFor}
+})()
+function matchControls(){personal5.controls()}
+function matchRender(){personal5.render()}
+
 document.addEventListener('input',e=>{if(e.target.id==='q'){s.q=e.target.value;s.pg=1;render()}})
 document.addEventListener('change',e=>{
  let x=e.target,k=x.dataset.field;if(!k)return
@@ -340,12 +927,13 @@ document.addEventListener('click',e=>{
 
  if(open){card(open);return}
  if(add){
-  selected.has(add)?selected.delete(add):selected.add(add);store('sel',[...selected]);nav()
+  selected.has(add)?selected.delete(add):selected.add(add);if(!ownSelection)store('sel',[...selected]);nav()
   document.querySelectorAll('[data-add="'+add+'"]').forEach(x=>{x.outerHTML=btn(add)})
   if(tab==='compare')render();return
  }
+ if(act==='mine'){restoreMine();history.replaceState(null,'','#compare');nav();render();return}
  if(act==='close'){$('#dialog').close();return}
- if(act==='empty'){selected.clear();store('sel',[]);nav();render();return}
+ if(act==='empty'){selected.clear();if(!ownSelection)store('sel',[]);nav();render();return}
  if(sort){s.asc=sort===s.sort?!s.asc:cost(sort)||['area','u','kind','phase','cit'].includes(sort);s.sort=sort}
  else if(act==='dir')s.asc=!s.asc
  else if(pg){s.pg=Number(pg);render();$('#results').scrollIntoView();return}
@@ -360,7 +948,7 @@ const pairOpts=[...rr].sort((a,b)=>sortRu(a.u,b.u)||sortRu(a.title,b.title)).map
 const statusTag=r=>tag(r.status,r.status==='Можно совместить'?'good':r.status==='С условиями'?'':'caution')
 function progLinks(ids){return '<div class="links partlinks">'+ids.map(id=>openbtn(id,id+' · '+get(id).title)).join('')+'</div>'}
 function ruleCard(r){
- return '<article class="box compat"><div class="tags">'+statusTag(r)+tag(r.u)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.note)+'</p>'+progLinks(r.parts)+links(r.urls)+'</article>'
+ return '<article class="box compat"><div class="tags">'+statusTag(r)+tag(r.u)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(publicTerms(r.note))+'</p>'+progLinks(r.parts)+links(r.urls)+'</article>'
 }
 function pairControls(){
  let isRules=s.pane==='rules',isTest=s.pane==='test'
@@ -368,7 +956,7 @@ function pairControls(){
  let nav='<div class="subnav">'+[['packs','Сочетания выплат · '+(d.packs.length-multi.length)],['repeat','Несколько результатов · '+multi.length],['rules','Правила и ограничения · '+d.compat.length],['test','Проверить пару']].map(([k,v])=>'<button data-pane="'+k+'" class="'+(k===s.pane?'on':'')+'" aria-pressed="'+(k===s.pane)+'">'+v+'</button>').join('')+'</div>'
  const items=isRules?d.compat:s.pane==='repeat'?multi:d.packs.filter(x=>x.group!=='Несколько результатов')
  const chooser=(k,name)=>'<div class="chooser"><label>'+name+'<input autocomplete="off" type="search" data-find="'+k+'" placeholder="Найти по названию или коду" aria-label="Поиск · '+name+'"></label>'+formselect(k,'Выбор программы','Выберите из списка',pairOpts)+'</div>'
- const top=isTest?chooser('left','Первая программа')+chooser('right','Вторая программа'):search('Вуз, регион, название, код')+formselect('scope','Охват','Все уровни',uniq(items.map(x=>x.scope)))+(isRules?formselect('verdict','Совместимость','Все правила',uniq(d.compat.map(x=>x.status))):s.pane==='repeat'?formselect('origin','Основание','Все основания',uniq(items.flatMap(x=>x.origins))):formselect('group','Пример','Все сочетания',uniq(items.map(x=>x.group))))+formselect('org','Организатор','Все организаторы',uniq(items.map(x=>x.u)))
+ const top=isTest?chooser('left','Первая программа')+chooser('right','Вторая программа'):search('Вуз, регион, название, код')+formselect('scope','Кто выплачивает','Все уровни',uniq(items.map(x=>x.scope)))+(isRules?formselect('verdict','Совместимость','Все правила',uniq(d.compat.map(x=>x.status))):s.pane==='repeat'?formselect('origin','За что дают','Все основания',uniq(items.flatMap(x=>x.origins))):formselect('group','Пример','Все сочетания',uniq(items.map(x=>x.group))))+formselect('org','Вуз или организация','Все организаторы',uniq(items.map(x=>x.u)))
  const selectedRows=rr.filter(x=>selected.has(x.id))
  return nav+'<div class="box"><div class="filters '+(isTest?'testpair':'pairs')+'">'+top+'</div><div class="low">'+(isTest?(selectedRows.length===2?'<button data-pick="'+selectedRows.map(x=>x.id).join('/')+'">Взять из сравнения</button>':'')+'<button data-pick="F01/F02">Президентская и правительственная</button><button data-pick="C25/U12">Две стипендии МАИ</button>':clear)+'</div></div>'
 }
@@ -410,5 +998,131 @@ document.addEventListener('input',e=>{
  if(items.length===1){s[k]=items[0][0];$('#'+k).value=s[k]}
  history.replaceState(null,'','#pairs/test');render()
 })
+
+const viewRender=render
+render=function(){viewRender();syncSharedAddress()}
+// The same fields serve both layouts. Collapsing the mobile panel never resets a query.
+;(()=>{
+ const mq=matchMedia('(max-width:800px)')
+ const navbar=$('#nav'), navBox=navbar.parentElement
+ const xlsx=$('header a[download]')
+ xlsx?.setAttribute('aria-label',xlsx.textContent.trim())
+ const switchNav=document.createElement('button')
+ switchNav.type='button'
+ switchNav.id='mobileSections'
+ switchNav.setAttribute('aria-controls','nav')
+ switchNav.setAttribute('aria-label','Все разделы')
+ switchNav.setAttribute('aria-expanded','false')
+ switchNav.innerHTML=ico('M3 5h14M3 10h14M3 15h14',20)
+ navBox.append(switchNav)
+ const activeNav=()=>{
+  if(!mq.matches)return
+  const active=navbar.querySelector('[aria-current]')
+  if(!active)return
+  const start=active.getBoundingClientRect().left-navbar.getBoundingClientRect().left+navbar.scrollLeft
+  if(start<navbar.scrollLeft||start+active.offsetWidth>navbar.scrollLeft+navbar.clientWidth)
+   navbar.scrollLeft=start-12
+ }
+ function showNav(open){
+  navBox.classList.toggle('allSections',open)
+  switchNav.setAttribute('aria-expanded',String(open))
+  switchNav.innerHTML=ico(open?'M4 4l12 12M4 16L16 4':'M3 5h14M3 10h14M3 15h14',20)
+  if(!open)activeNav()
+ }
+ switchNav.onclick=()=>showNav(!navBox.classList.contains('allSections'))
+ navBox.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&navBox.classList.contains('allSections')){showNav(false);switchNav.focus()}
+ })
+ navbar.addEventListener('click',()=>showNav(false))
+ new MutationObserver(()=>showNav(false)).observe(navbar,{childList:true})
+ const up=document.createElement('button')
+ up.type='button'
+ up.id='mobileTop'
+ up.setAttribute('aria-label','Вернуться к началу страницы')
+ up.innerHTML=ico('M10 17V3M4 9l6-6 6 6',22)
+ up.hidden=true
+ up.onclick=()=>{window.scrollTo(0,0);$('#nav a[aria-current]')?.focus({preventScroll:true})}
+ document.body.append(up)
+ function handleScroll(){up.hidden=!mq.matches||window.scrollY<Math.max(480,innerHeight*.8)}
+ window.addEventListener('scroll',handleScroll,{passive:true})
+ mq.addEventListener('change',()=>{showNav(false);handleScroll()})
+
+ let expanded=false,lastTab
+ function updatePanel(){
+  const toggle=$('#mobileFilters')
+  if(!toggle)return
+  const group=$('#mobileFilterBox')
+  const values=[]
+  for(const field of group.querySelectorAll('[data-field]')){
+   if(field.id==='mode')continue
+   if(field.type==='checkbox'){
+    if(field.checked)values.push(field.closest('label').textContent.trim())
+   }else if(field.value)values.push(field.selectedOptions[0].textContent)
+  }
+  const amount=values.length
+  toggle.setAttribute('aria-expanded',String(expanded))
+  const bubble=toggle.querySelector('.count')
+  bubble.hidden=!amount
+  bubble.textContent=String(amount)
+  group.classList.toggle('phoneExpanded',expanded)
+  const active=$('#mobileActive')
+  active.hidden=!amount||expanded
+  active.querySelector('span').textContent=values.join(' · ')
+  const count=$('#results .bar strong')?.textContent.match(/[\d\s]+$/)?.[0].trim()
+  $('#mobileApply').textContent=count&&count!=='0'?'Показать · '+count:'К результатам'
+ }
+ function setupPanel(){
+  if(lastTab!==tab)expanded=false
+  lastTab=tab
+  if(!['total','vos','catalog','calc'].includes(tab))return
+  const search=$('#tools #q')?.closest('label')
+  if(!search)return
+  const box=search.closest('.box')
+  box.id='mobileFilterBox'
+  const phase=$('#tools [data-quick][aria-pressed=true]')
+  if(mq.matches&&phase){
+   const list=phase.parentElement
+   list.scrollLeft=phase.offsetLeft-list.offsetLeft-(list.clientWidth-phase.offsetWidth)/2
+  }
+  search.classList.add('phoneSearch')
+  search.insertAdjacentHTML('afterend',
+   '<button type="button" id="mobileFilters" aria-controls="mobileFields mobileMore">'+
+    ico('M2 5h5m5 0h6M2 15h9m5 0h2M7 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0m4 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0')+
+    'Фильтры<span class="count"></span></button>')
+  const toggle=$('#mobileFilters')
+  // Keep the original desktop grid and DOM order with display:contents.
+  const fields=document.createElement('div')
+  fields.id='mobileFields'
+  while(toggle.nextElementSibling)fields.append(toggle.nextElementSibling)
+  toggle.after(fields)
+  const low=box.querySelector('.low')
+  low.id='mobileMore'
+  low.insertAdjacentHTML('beforeend','<button type="button" id="mobileApply"></button>')
+  box.insertAdjacentHTML('beforeend','<div id="mobileActive"><span></span><button type="button" id="mobileReset" aria-label="Сбросить фильтры" class="plain">Сбросить</button></div>')
+  toggle.onclick=()=>{expanded=!expanded;updatePanel()}
+  $('#mobileApply').onclick=()=>{
+   expanded=false;updatePanel()
+   toggle.focus({preventScroll:true})
+   const rect=box.getBoundingClientRect()
+   if(rect.top<0||rect.bottom>innerHeight*.45)box.scrollIntoView({block:'start'})
+  }
+  $('#mobileReset').onclick=()=>{low.querySelector('[data-act=clear]').click();$('#mobileFilters')?.focus({preventScroll:true})}
+  box.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&mq.matches&&expanded&&e.target.id!=='q'){expanded=false;updatePanel();toggle.focus()}
+  })
+  updatePanel()
+ }
+ const initialControls=controls, initialRender=render
+ controls=function(...args){initialControls(...args);setupPanel()}
+ render=function(...args){
+  initialRender(...args)
+  updatePanel()
+  if(tab==='match')return
+  const bar=$('#results .bar')
+  if(bar?.querySelector('#sort'))bar.classList.add('phoneOrder')
+  for(const b of document.querySelectorAll('#results .pager button[data-pg]'))
+   b.setAttribute('aria-label','Страница '+b.dataset.pg)
+ }
+})()
 
 window.addEventListener('hashchange',init);theme();init()</script></body></html>
