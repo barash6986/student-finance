@@ -523,7 +523,7 @@ function init(){
  else if(h[0]==='program')$('#intro').insertAdjacentHTML('beforeend','<p role="status">Программа по этой ссылке не найдена. Попробуйте поиск по названию.</p>')
 }
 function areaSummary(){
- return '<details class="sbox"><summary>Обзор 89 регионов по числу найденных результатов</summary><div class="mapgrid">'+Object.entries(d.areas).sort((a,b)=>sortRu(a[1],b[1])).map(([k,a])=>{
+ return '<details class="sbox"><summary>Все 89 регионов</summary><div class="mapgrid">'+Object.entries(d.areas).sort((a,b)=>sortRu(a[1],b[1])).map(([k,a])=>{
  const count=new Set(d.vos.filter(r=>r.n==k&&r.level==='Регион'&&r.rate!=null&&r.ix<7).map(r=>r.ix)).size
  return '<button data-area="'+k+'">'+esc(a)+tag((count?count+' из 7':'—'),count?'good':'')+'</button>'
  }).join('')+'</div></details>'
@@ -536,7 +536,7 @@ function controls(){
  const sample=d.vos.filter(v=>(!s.phase||s.phase===v.phase)&&(!s.area||s.area===v.area))
  before=areaSummary()+'<div class="subnav">'+[['','Все этапы'],['Муниципальный','Муниципальный'],['Региональный','Региональный'],['Заключительный','Заключительный'],['Международная олимпиада','Международные олимпиады']].map(([k,t])=>'<button data-quick="'+k+'" class="'+((s.phase||'')===k?'on':'')+'" aria-pressed="'+((s.phase||'')===k)+'">'+t+'</button>').join('')+'</div>'
  const aid=Object.keys(d.areas).find(k=>d.areas[k]===s.area)
- if(aid)before+='<details class="sbox"><summary>Проверка по региону</summary><p class="localnote">'+esc(d.research[aid])+(d.researchLinks[aid]?' '+link(d.researchLinks[aid],'Документ'):'')+'</p></details>'
+ if(aid)before+='<details class="sbox"><summary>Информация по региону</summary><p class="localnote">'+esc(d.research[aid])+(d.researchLinks[aid]?' '+link(d.researchLinks[aid],'Документ'):'')+'</p></details>'
 
  top=search('Регион, город, условие')+formselect('area','Регион','Все регионы',uniq(Object.values(d.areas)))+formselect('phase','Этап','Все этапы',['Муниципальный','Региональный','Заключительный','Международная олимпиада'])+formselect('result','Результат','Все результаты',uniq(d.vos.filter(v=>!s.phase||s.phase===v.phase).map(v=>v.result)))+formselect('kind','Вид выплаты','Все виды',d.vosKinds)
  bottom=formselect('level','Уровень','Все меры',uniq(d.vos.map(r=>r.level)))+formselect('status','Статус подтверждения','Все статусы',vosStatuses)+formselect('town','Муниципалитет','Все территории',uniq(sample.map(v=>v.town)))
@@ -861,8 +861,8 @@ function examSummary(){
   return '<button data-earea="'+k+'">'+esc(a)+tag(status,typeof status==='number'?'good':'')+'</button>'
  })
  const extra=d.egeRejected.filter(v=>String(v.n)===aid)
- return '<details class="sbox"><summary>Что нашли в 89 регионах</summary><div class="localnote">Цифра показывает число строк, включая местные программы и прошлые годы. Прочерк означает, что подтверждение пока не найдено.</div><div class="mapgrid">'+blocks.join('')+'</div></details>'+
- (aid?'<details class="sbox" '+(!d.ege.some(v=>v.n==aid)?'open':'')+'><summary>'+esc(s.area)+' · что проверили</summary><p class="localnote">'+esc(d.egeReview[aid])+'</p>'+extra.map(x=>'<p class="localnote">'+esc(x.reason)+' '+link(x.url)+'</p>').join('')+'</details>':'')
+ return '<details class="sbox"><summary>Все 89 регионов</summary><div class="localnote">Цифра показывает число строк, включая местные программы и прошлые годы. Прочерк означает, что подтверждение пока не найдено.</div><div class="mapgrid">'+blocks.join('')+'</div></details>'+
+ (aid?'<details class="sbox" '+(!d.ege.some(v=>v.n==aid)?'open':'')+'><summary>Информация по региону</summary><p class="localnote">'+esc(d.egeReview[aid])+'</p>'+extra.map(x=>'<p class="localnote">'+esc(x.reason)+' '+link(x.url)+'</p>').join('')+'</details>':'')
 }
 function examCard(r){
  const x=byExam.get(r.id)
