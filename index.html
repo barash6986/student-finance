@@ -904,11 +904,7 @@ const personal5=(()=>{
    ['yes','Все варианты','Школа, поступление и учёба в вузе']
   ]
   $('#tools').innerHTML='<form class="box mpForm" id="mp-form" autocomplete="off">'+
-   '<div class="mpSection"><h2 id="mp-stage-title">Какие выплаты искать?</h2><span>Все поля по желанию</span></div>'+
-   '<div class="mpProfile"><div class="mpStages" id="mp-student" role="radiogroup" aria-labelledby="mp-stage-title">'+
-   stages.map(([key,title,description])=>'<label><input type="radio" name="mp-student" value="'+key+'"'+((state.student||'')===key?' checked':'')+'><span><strong>'+title+'</strong>'+description+'</span></label>').join('')+
-   '</div>'+field('course','Курс в вузе',{first:'1-й курс',second:'2-й курс',older:'3-й курс и старше',masters:'Магистратура'},'Все курсы')+'</div>'+
-   '<div class="mpSection"><h2>Где учитесь или планируете учиться</h2></div>'+
+   '<div class="mpSection"><h2>Где учитесь или планируете учиться</h2><span>Все поля по желанию</span></div>'+
    '<div class="mpGrid">'+field('school','Регион школы',regions)+field('town','Город или район школы',[],'Любой')+
    '<label>Вуз<input id="mp-u" type="search" list="mp-unis" maxlength="160" placeholder="Все вузы · например, МФТИ" value="'+esc(state.u)+'"><datalist id="mp-unis">'+options(unis,null,'')+'</datalist></label>'+
    field('campus','Регион вуза',regions,'Любой регион')+field('pay','Обучение',{budget:'Бюджет',paid:'Платное'},'Любое')+'</div>'+
@@ -919,11 +915,15 @@ const personal5=(()=>{
    field('high','ЕГЭ на 95–99 баллов',{one:'Один',two:'Два или больше',less:'Ни одного'})+
    field('exams','Где учтены 100 баллов',{three:'В сумме трёх экзаменов'},'Во всех сданных ЕГЭ')+'</div>'+
    '<div class="mpSection"><h2>Олимпиады</h2><button class="plain" type="button" id="mp-another">+ Ещё олимпиада</button></div><div id="mp-contests">'+Array.from({length:extraCount+1},(_,i)=>contest(i)).join('')+'</div>'+
-   '<details class="mpMore"'+(state.team||state.home||state.cit||state.route||state.medal38||state.year||state.examArea?' open':'')+'><summary>Гражданство, льготы и другие условия</summary><div class="mpGrid">'+
+   '<details class="mpMore"'+(state.student||state.team||state.home||state.cit||state.route||state.medal38||state.year||state.examArea?' open':'')+'><summary>Гражданство, льготы, курс и другие условия</summary><div class="mpGrid">'+
    field('cit','Гражданство',{ru:'Россия',foreign:'Другая страна'})+field('team','Какой регион представляли',regions)+field('home','Регион регистрации',regions)+field('examArea','Где сдавали ЕГЭ',regions,'Как у школы')+
    field('route','Как используете диплом',{admit:'Поступаю без экзаменов',points:'Зачту как 100 баллов',none:'Не использую'},'Пока не знаю')+
    field('year','Окончили школу в год поступления?',{yes:'Да',no:'Нет'})+
-   field('medal38','Знак «Золотая медаль» Иркутской области',{yes:'Есть',no:'Нет'})+'</div></details>'+
+   field('medal38','Знак «Золотая медаль» Иркутской области',{yes:'Есть',no:'Нет'})+'</div>'+
+   '<div class="mpSection"><h2 id="mp-stage-title">Какие выплаты искать?</h2></div>'+
+   '<div class="mpProfile"><div class="mpStages" id="mp-student" role="radiogroup" aria-labelledby="mp-stage-title">'+
+   stages.map(([key,title,description])=>'<label><input type="radio" name="mp-student" value="'+key+'"'+((state.student||'')===key?' checked':'')+'><span><strong>'+title+'</strong>'+description+'</span></label>').join('')+
+   '</div>'+field('course','Курс в вузе',{first:'1-й курс',second:'2-й курс',older:'3-й курс и старше',masters:'Магистратура'},'Все курсы')+'</div></details>'+
    '<div class="mpFooter"><button class="mpGo" type="submit">Подобрать выплаты</button><button type="button" class="plain" id="mp-reset">Сбросить ответы</button><span>Ответы остаются в этой вкладке</span></div></form>'
   const f=$('#mp-form'),el=k=>$('#mp-'+k)
   function setTowns(){
@@ -1021,7 +1021,7 @@ const personal5=(()=>{
    $('#mp-count')?.focus({preventScroll:true})
    $('#results').scrollIntoView({block:'start'})
   }
-  el('reset').onclick=()=>{state={};extraCount=0;facet='all';submitted=false;controls();render();$('#mp-student :checked').focus()}
+  el('reset').onclick=()=>{state={};extraCount=0;facet='all';submitted=false;controls();render();$('#mp-school').focus()}
   readForm()
  }
 
@@ -1326,7 +1326,7 @@ function combined(a){
   let note=''
   if(uni&&state.campus&&areaFor(uni)&&state.campus!==areaFor(uni))note='Регион отличается от адреса основного вуза. Проверьте, действует ли программа в вашем филиале.'
   else if(uni&&!names.includes(uni))note='Вуз не найден среди организаторов. Проверьте регион вуза для поиска региональных выплат.'
-  else if(!total&&!state.phase&&!state.sum&&!+state.n&&!state.student&&!uni&&!state.campus)note='Укажите результат олимпиады, баллы ЕГЭ, вуз или регион вуза. Если вы уже учитесь в вузе, выберите «Студентам вуза» в начале анкеты.'
+  else if(!total&&!state.phase&&!state.sum&&!+state.n&&!state.student&&!uni&&!state.campus)note='Укажите результат олимпиады, баллы ЕГЭ, вуз или регион вуза. Если вы уже учитесь в вузе, откройте «Гражданство, льготы, курс и другие условия» и выберите «Студентам вуза».'
   else if(!total)note='По этим ответам совпадений пока нет. Попробуйте убрать ограничение по вузу или указать другой результат.'
   if(found.length&&['O09','I01','I02','I03','I04','I05'].filter(id=>found.some(h=>h.r.id===id)).length>1)note+=(note?' ':'')+'Уровни ITMO.Family показаны как варианты одной стипендии. Их суммы не складываются.'
   const tabs=Object.entries(facets).map(([k,t])=>{
@@ -1350,7 +1350,7 @@ function combined(a){
      '<p>'+esc(checkText)+'</p><div class="mpNotes">'+details.map(t=>tag(t,'caution')).join('')+'</div>'+
      '<div class="mpActions">'+openbtn(r.id,'Все условия')+btn(r.id)+'</div></article>'
    }).join('')+'</div>'+(shown<total?'<button id="mp-show" type="button">Показать ещё '+Math.min(12,total-shown)+'</button>':'')
-  $('#mp-edit').onclick=()=>{$('#mp-form').scrollIntoView({block:'start'});$('#mp-student :checked').focus({preventScroll:true})}
+  $('#mp-edit').onclick=()=>{$('#mp-form').scrollIntoView({block:'start'});$('#mp-school').focus({preventScroll:true})}
   root.querySelectorAll('[data-facet]').forEach(b=>b.onclick=()=>{facet=b.dataset.facet;shown=12;render();root.querySelector('[data-facet="'+facet+'"]')?.focus({preventScroll:true})})
   if($('#mp-show'))$('#mp-show').onclick=()=>{const last=shown;shown+=12;render();root.querySelectorAll('.mpProgram .name')[last]?.focus()}
  }
