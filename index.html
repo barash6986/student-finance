@@ -196,6 +196,27 @@ td .plain.programTitle{display:block;width:100%;text-align:left;white-space:norm
 @media(min-width:801px) and (max-width:1150px){.filters:not(.vos,.pairs){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .mpForm{padding:20px}
+.mpProfile{display:flex;align-items:center;gap:14px}
+.mpStages{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mpStages label{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400;line-height:1.35}
+.mpStages strong{display:block;color:var(--fg);font-size:15px;font-weight:650;margin-bottom:3px}
+.mpStages input{accent-color:var(--teal);width:17px;height:17px;min-height:17px;flex-shrink:0;margin:0;padding:0;cursor:pointer}
+.mpStages label:hover{background:var(--hover)}
+.mpStages label:has(input:checked){border-color:var(--teal);background:var(--tag)}
+.mpStages input:checked+span strong{color:var(--teal)}
+.mpStages label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.mpProfile>label{width:205px}
+@media(max-width:1100px){
+ .mpProfile{flex-direction:column;align-items:stretch}
+ .mpProfile>label{width:calc((100% - 20px)/3)}
+}
+@media(max-width:780px){
+ .mpStages{grid-template-columns:minmax(0,1fr);gap:8px}
+ .mpStages label{padding:9px 10px}
+ .mpStages strong{font-size:14px;margin-bottom:2px}
+ .mpProfile>label{width:100%}
+ .mpProfile select{font-size:16px;min-height:44px}
+}
 .mpGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:14px}
 .mpGrid label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--muted)}
 .mpGrid :is(input,select){color:var(--fg);font-weight:400}
@@ -877,8 +898,17 @@ const personal5=(()=>{
     field('level'+i,'Уровень РСОШ',{1:'I уровень',2:'II уровень',3:'III уровень'},'Не знаю')+
     (j?'<button class="plain" type="button" data-remove="'+j+'">Убрать олимпиаду</button>':'')+'</div>'
   }
+  const stages=[
+   ['','Школьникам и абитуриентам','За школьные достижения и при поступлении'],
+   ['only','Студентам вуза','Только во время учёбы в вузе'],
+   ['yes','Все варианты','Школа, поступление и учёба в вузе']
+  ]
   $('#tools').innerHTML='<form class="box mpForm" id="mp-form" autocomplete="off">'+
-   '<div class="mpSection"><h2>Где учитесь и куда поступаете</h2><span>Все поля по желанию</span></div>'+
+   '<div class="mpSection"><h2 id="mp-stage-title">Какие выплаты искать?</h2><span>Все поля по желанию</span></div>'+
+   '<div class="mpProfile"><div class="mpStages" id="mp-student" role="radiogroup" aria-labelledby="mp-stage-title">'+
+   stages.map(([key,title,description])=>'<label><input type="radio" name="mp-student" value="'+key+'"'+((state.student||'')===key?' checked':'')+'><span><strong>'+title+'</strong>'+description+'</span></label>').join('')+
+   '</div>'+field('course','Курс в вузе',{first:'1-й курс',second:'2-й курс',older:'3-й курс и старше',masters:'Магистратура'},'Все курсы')+'</div>'+
+   '<div class="mpSection"><h2>Где учитесь или планируете учиться</h2></div>'+
    '<div class="mpGrid">'+field('school','Регион школы',regions)+field('town','Город или район школы',[],'Любой')+
    '<label>Вуз<input id="mp-u" type="search" list="mp-unis" maxlength="160" placeholder="Все вузы · например, МФТИ" value="'+esc(state.u)+'"><datalist id="mp-unis">'+options(unis,null,'')+'</datalist></label>'+
    field('campus','Регион вуза',regions,'Любой регион')+field('pay','Обучение',{budget:'Бюджет',paid:'Платное'},'Любое')+'</div>'+
@@ -889,13 +919,10 @@ const personal5=(()=>{
    field('high','ЕГЭ на 95–99 баллов',{one:'Один',two:'Два или больше',less:'Ни одного'})+
    field('exams','Где учтены 100 баллов',{three:'В сумме трёх экзаменов'},'Во всех сданных ЕГЭ')+'</div>'+
    '<div class="mpSection"><h2>Олимпиады</h2><button class="plain" type="button" id="mp-another">+ Ещё олимпиада</button></div><div id="mp-contests">'+Array.from({length:extraCount+1},(_,i)=>contest(i)).join('')+'</div>'+
-   '<details class="mpMore"'+(state.team||state.home||state.cit||state.student||state.route||state.target||state.medal38||state.course||state.year||state.examArea?' open':'')+'><summary>Гражданство, льготы, курс и другие условия</summary><div class="mpGrid">'+
+   '<details class="mpMore"'+(state.team||state.home||state.cit||state.route||state.medal38||state.year||state.examArea?' open':'')+'><summary>Гражданство, льготы и другие условия</summary><div class="mpGrid">'+
    field('cit','Гражданство',{ru:'Россия',foreign:'Другая страна'})+field('team','Какой регион представляли',regions)+field('home','Регион регистрации',regions)+field('examArea','Где сдавали ЕГЭ',regions,'Как у школы')+
    field('route','Как используете диплом',{admit:'Поступаю без экзаменов',points:'Зачту как 100 баллов',none:'Не использую'},'Пока не знаю')+
-   field('student','Программы для студентов',{yes:'Также искать во время учёбы',only:'Только во время учёбы'},'Школа и поступление')+
-   field('course','Курс в вузе',{first:'1-й курс',second:'2-й курс',older:'3-й курс и старше',masters:'Магистратура'})+
    field('year','Окончили школу в год поступления?',{yes:'Да',no:'Нет'})+
-   field('target','Регион заказчика целевого обучения',regions,'Нет или не знаю')+
    field('medal38','Знак «Золотая медаль» Иркутской области',{yes:'Есть',no:'Нет'})+'</div></details>'+
    '<div class="mpFooter"><button class="mpGo" type="submit">Подобрать выплаты</button><button type="button" class="plain" id="mp-reset">Сбросить ответы</button><span>Ответы остаются в этой вкладке</span></div></form>'
   const f=$('#mp-form'),el=k=>$('#mp-'+k)
@@ -910,7 +937,11 @@ const personal5=(()=>{
   setTowns()
   el('school').onchange=()=>{state.town='';setTowns()}
   function readForm(){
-   for(const t of f.querySelectorAll('input,select'))state[t.id.slice(3)]=t.value
+   state.student=f.elements.namedItem('mp-student').value
+   const course=el('course')
+   course.closest('label').hidden=course.disabled=!state.student
+   if(course.disabled)course.value=''
+   for(const t of f.querySelectorAll('input[id],select'))state[t.id.slice(3)]=t.value
    el('exams').closest('label').hidden=!(+state.n>0&&state.sum!==''&&!state.detail)
    if(el('exams').closest('label').hidden){el('exams').value='';state.exams=''}
    if(state.detail){
@@ -972,11 +1003,7 @@ const personal5=(()=>{
   }
   el('campus').onchange=()=>{state.autoCampus='';setTowns()}
   f.oninput=invalidate
-  f.onchange=e=>{
-   if(e.target===el('course')&&e.target.value&&!el('student').value)el('student').value='yes'
-   if(e.target===el('student')&&!e.target.value)el('course').value=''
-   invalidate()
-  }
+  f.onchange=invalidate
   f.onsubmit=e=>{
    e.preventDefault();readForm()
    const fail=(k,msg)=>{el(k).setCustomValidity(msg);el(k).reportValidity()}
@@ -994,7 +1021,7 @@ const personal5=(()=>{
    $('#mp-count')?.focus({preventScroll:true})
    $('#results').scrollIntoView({block:'start'})
   }
-  el('reset').onclick=()=>{state={};extraCount=0;facet='all';submitted=false;controls();render();$('#mp-school').focus()}
+  el('reset').onclick=()=>{state={};extraCount=0;facet='all';submitted=false;controls();render();$('#mp-student :checked').focus()}
   readForm()
  }
 
@@ -1054,7 +1081,7 @@ const examArea=a.examArea||school
   for(const v of d.ege){
    const r=byId.get(v.code),id=v.code
    if(!eligible(r)||a.year==='no'&&[2,21,23,37,43,52,69,75].includes(v.n))continue
-   const missing=[],area=v.area,localSchool=school===area,localCampus=campus===area,target=a.target===area
+   const missing=[],area=v.area,localSchool=school===area,localCampus=campus===area
    if(v.town&&a.town&&a.town!==v.town)continue
    if(v.town&&!a.town)missing.push('муниципалитет школы')
    if(v.n===5&&!v.town||id==='Q111'){
@@ -1066,16 +1093,15 @@ const examArea=a.examArea||school
     if(!examArea)missing.push('регион сдачи ЕГЭ')
     if(!campus)missing.push('регион вуза')
    }else if(id==='G07'){
-    if(a.target&&!target||!target&&![school,campus,home].includes(area))continue
-    if(!target)missing.push('целевой договор с заказчиком области')
+    if(![school,campus,home].includes(area))continue
+    missing.push('наличие целевого договора с заказчиком Смоленской области')
    }else if(id==='Z06'){
-    if(school&&!localSchool||!localSchool&&!localCampus&&!target||campus&&!localCampus&&a.target&&!target)continue
+    if(school ? !localSchool : !localCampus)continue
     if(!school)missing.push('регион школы')
-    if(!localCampus&&!target)missing.push('регион обучения или целевой договор')
+    if(!localCampus)missing.push('регион обучения или целевой договор')
    }else if(v.n===39||v.housing){
-    if(!target&&!localCampus&&!localSchool)continue
-    if(campus&&!localCampus&&a.target&&!target)continue
-    if(!target&&!localCampus)missing.push('обучение в регионе или целевой договор')
+    if(!localCampus&&!localSchool)continue
+    if(!localCampus)missing.push('обучение в регионе или целевой договор')
    }else{
     if(campus&&!localCampus||!localCampus&&!localSchool)continue
     if(v.where==='both'&&school&&!localSchool)continue
@@ -1213,7 +1239,7 @@ const examArea=a.examArea||school
    const id=r.id,isUni=institute(r)
    if(id==='Q166'&&campus===d.areas[16]&&k==='list'&&['РП','РЗ'].includes(t))
     add(r,'Перечневая олимпиада · вуз Татарстана',7,'Сверьте профиль программы, очную форму и условия отбора. Стипендия одна по всем основаниям.')
-   if(a.student&&id==='A35'&&a.target===d.areas[78]&&a.course!=='masters')add(r,'Целевой договор с городом',2,r.award)
+   if(a.student&&id==='A35'&&[school,campus,home].includes(d.areas[78])&&a.course!=='masters')add(r,'Проверьте, кто указан заказчиком в целевом договоре',2,r.award)
    if(a.student&&campus){
     if(['A04','A05'].includes(id)&&campus===d.areas[50])add(r,'Вуз Подмосковья',2,r.award+' '+r.details[4])
     if(id==='A01'&&campus===d.areas[16]&&(!uni||/КФУ|НГПУ|Казанский федеральный/i.test(uni)))add(r,'Педагогическое направление',2,r.award+' '+r.details[6])
@@ -1300,7 +1326,7 @@ function combined(a){
   let note=''
   if(uni&&state.campus&&areaFor(uni)&&state.campus!==areaFor(uni))note='Регион отличается от адреса основного вуза. Проверьте, действует ли программа в вашем филиале.'
   else if(uni&&!names.includes(uni))note='Вуз не найден среди организаторов. Проверьте регион вуза для поиска региональных выплат.'
-  else if(!total&&!state.phase&&!state.sum&&!+state.n&&!state.student&&!uni&&!state.campus)note='Укажите результат олимпиады, баллы ЕГЭ, вуз или регион вуза. Для программ во время учёбы выберите их в дополнительных параметрах.'
+  else if(!total&&!state.phase&&!state.sum&&!+state.n&&!state.student&&!uni&&!state.campus)note='Укажите результат олимпиады, баллы ЕГЭ, вуз или регион вуза. Если вы уже учитесь в вузе, выберите «Студентам вуза» в начале анкеты.'
   else if(!total)note='По этим ответам совпадений пока нет. Попробуйте убрать ограничение по вузу или указать другой результат.'
   if(found.length&&['O09','I01','I02','I03','I04','I05'].filter(id=>found.some(h=>h.r.id===id)).length>1)note+=(note?' ':'')+'Уровни ITMO.Family показаны как варианты одной стипендии. Их суммы не складываются.'
   const tabs=Object.entries(facets).map(([k,t])=>{
@@ -1324,7 +1350,7 @@ function combined(a){
      '<p>'+esc(checkText)+'</p><div class="mpNotes">'+details.map(t=>tag(t,'caution')).join('')+'</div>'+
      '<div class="mpActions">'+openbtn(r.id,'Все условия')+btn(r.id)+'</div></article>'
    }).join('')+'</div>'+(shown<total?'<button id="mp-show" type="button">Показать ещё '+Math.min(12,total-shown)+'</button>':'')
-  $('#mp-edit').onclick=()=>{$('#mp-form').scrollIntoView({block:'start'});$('#mp-school').focus({preventScroll:true})}
+  $('#mp-edit').onclick=()=>{$('#mp-form').scrollIntoView({block:'start'});$('#mp-student :checked').focus({preventScroll:true})}
   root.querySelectorAll('[data-facet]').forEach(b=>b.onclick=()=>{facet=b.dataset.facet;shown=12;render();root.querySelector('[data-facet="'+facet+'"]')?.focus({preventScroll:true})})
   if($('#mp-show'))$('#mp-show').onclick=()=>{const last=shown;shown+=12;render();root.querySelectorAll('.mpProgram .name')[last]?.focus()}
  }
